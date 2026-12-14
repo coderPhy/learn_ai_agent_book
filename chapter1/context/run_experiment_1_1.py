@@ -7,6 +7,9 @@ was removed on every inference instead of inferring the ablation from a CLI
 flag after the fact.
 """
 
+from chapter1.context.agent import ContextMode
+
+
 from __future__ import annotations
 
 import argparse
@@ -28,7 +31,7 @@ from grounding import assess_groundedness, observation_quantities
 
 
 EXPERIMENT_ID = "1-1"
-MODES = list(ContextMode)
+MODES = list[ContextMode](ContextMode)
 CANONICAL_TASK = """According to the company's quarterly revenue:
 - Q1: 2.5 million USD
 - Q2: 2.1 million EUR
