@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-WVVR2PNPRZN627DO32EHIJLPI6",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_911oz9eh",
+            "function": {
+              "arguments": "{\"timezone\":\"Asia/Shanghai\"}",
+              "name": "get_current_time"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ],
+        "reasoning": "好的，用户问现在上海几点，需要用工具查询。首先，我需要确认用户需要的是IANA时区的当前时间。工具里有一个函数，可以查询指定时区的当前时间，参数是IANA时区，比如Asia/Shanghai。用户的问题明确提到上海，所以应该用Asia/Shanghai作为时区参数。然后，我需要构造一个工具调用，参数是{\"timezone\": \"Asia/Shanghai\"}。确保没有其他参数，因为用户没有指定其他时间，只问上海的时间。最后，用JSON格式输出工具调用，确保正确无误。\n"
+      }
+    }
+  ],
+  "created": 1797483729,
+  "model": "qwen3:0.6b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "fp_ollama",
+  "usage": {
+    "completion_tokens": 151,
+    "prompt_tokens": 159,
+    "total_tokens": 310,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 158
+    }
+  }
+}

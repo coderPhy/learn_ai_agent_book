@@ -366,7 +366,8 @@ def main() -> int:
     tags = client.get_json("/api/tags")
     matching = [item for item in tags.get("models", []) if item.get("name") == args.model]
     show = client.show_model()
-    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=False)
+    # tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
 
     evidence: dict[str, Any] = {
         "experiment_id": "2-1",

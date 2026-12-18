@@ -337,6 +337,7 @@ class OllamaNativeAgent:
 
                     # Execute all tool calls from this turn in parallel.
                     results = self._execute_tool_calls(pending_tool_calls)
+                    # for tool_call, result in zip[tuple[Any, str]](pending_tool_calls, results):
                     for tool_call, result in zip(pending_tool_calls, results):
                         yield {"type": "tool_result", "content": result}
                         self.conversation_history.append({
