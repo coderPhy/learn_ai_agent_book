@@ -384,6 +384,7 @@ class WebSearchAgent:
             "response": json.loads(json.dumps(response, ensure_ascii=False, default=str)),
             "elapsed_seconds": round(time.monotonic() - started, 6),
         })
+        logger.info(f"调用模型返回 {completion}")
         return completion.choices[0]
 
     def search_and_answer(self, user_question: str, max_iterations: int = 5) -> str:
