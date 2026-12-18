@@ -14,9 +14,9 @@
   },
   "artifacts": {
     "experiment_protocol.json": "4c07857114b50ebb637a944a4bb79e6393f8357bceaafd86105a3a1c5527af68",
-    "evidence.json": "01d12ef468d6d1dc39d2edf80ce94eb298f59aeca27edbf93373b42f751f671a",
-    "attention_matrices.npz": "ff744b3d6ce7e2d7cf8673da9a8da5f1821254d988de8558490bf74e6c014530",
-    "beijing_attention_layers.png": "ebf82d6f6b08c5f4ce0912bb315bb582f8e864dc1138e94c7dde98b7c1b07fdb",
-    "reasoning_answer_attention_layers.png": "14478900b7975a30afb3094330013e7a864aad93c5b1d4c7b28b9e4539d1666b"
+    "evidence.json": "a67d6fef2928c741fe878871bc8a877524743eb4e66b572dc03f727f655470f4",
+    "attention_matrices.npz": "f1304bd5ec3760e423edaa9e9891070f79f525ea0f3b0ebfb595991e57ef4bcb",
+    "beijing_attention_layers.png": "db31db5b8f8a3f05ddd1289a9cfbacf2bf2c0de2d01505e6121e10c35a726f28",
+    "reasoning_answer_attention_layers.png": "836a4e44f689fbc6a34ae1c2e47335c4591640a366a6bca6821650ed979905c5"
   }
 }

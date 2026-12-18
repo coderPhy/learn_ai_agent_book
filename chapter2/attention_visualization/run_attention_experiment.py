@@ -88,6 +88,8 @@ def capture(model, ids: torch.Tensor, layers: list[int]):
     matrices = {}
     for requested in layers:
         index = resolve_layer(requested, count)
+        print(f"============ layer {index} =============")
+        print(result.attentions[index].shape)
         matrices[f"layer_{index}"] = (
             result.attentions[index][0].float().mean(dim=0).detach().cpu().numpy()
         )
@@ -141,6 +143,8 @@ def main() -> int:
     )["input_ids"].to(device)
     simple_matrices, layer_count, head_count = capture(model, simple, protocol["layers"])
     simple_tokens = decode_token_labels(tokenizer, simple[0].tolist())
+    # print("============ simple tokens =============")
+    print(simple_tokens)
 
     messages = [
         {"role": "system", "content": "你是一个会展示简短思考过程的助手。"},
@@ -149,6 +153,8 @@ def main() -> int:
     rendered = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True, enable_thinking=True
     )
+    print("============ rendered =============")
+    print(rendered)
     inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False)
     inputs = {key: value.to(device) for key, value in inputs.items()}
     torch.manual_seed(protocol["seed"])
