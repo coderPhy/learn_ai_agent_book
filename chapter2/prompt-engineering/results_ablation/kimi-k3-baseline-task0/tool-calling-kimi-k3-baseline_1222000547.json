@@ -1,0 +1,67 @@
+{
+  "experiment_id": "2-4",
+  "created_at": "2026-12-22T00:05:48.168923+08:00",
+  "run_config": {
+    "model_provider": "openai",
+    "user_model_provider": "openai",
+    "model": "kimi-k3",
+    "user_model": "kimi-k3",
+    "num_trials": 1,
+    "env": "airline",
+    "agent_strategy": "tool-calling",
+    "temperature": 1.0,
+    "task_split": "test",
+    "start_index": 0,
+    "end_index": -1,
+    "task_ids": [
+      0
+    ],
+    "log_dir": "results_ablation/kimi-k3-baseline-task0",
+    "max_concurrency": 1,
+    "seed": 10,
+    "shuffle": 0,
+    "user_strategy": "llm",
+    "few_shot_displays_path": null
+  },
+  "ablation_config": {
+    "tone_style": "default",
+    "randomize_wiki": false,
+    "remove_tool_descriptions": false
+  },
+  "resume_receipt": null,
+  "results": [
+    {
+      "task_id": 0,
+      "reward": 0.0,
+      "info": {
+        "error": "litellm.AuthenticationError: AuthenticationError: OpenAIException - Incorrect API key provided",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/openai/openai.py\", line 812, in completion\n    raise e\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/openai/openai.py\", line 748, in completion\n    ) = self.make_sync_openai_chat_completion_request(\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        openai_client=openai_client,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        logging_obj=logging_obj,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 336, in sync_wrapper\n    result = func(*args, **kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/openai/openai.py\", line 487, in make_sync_openai_chat_completion_request\n    raise e\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/openai/openai.py\", line 464, in make_sync_openai_chat_completion_request\n    raw_response = openai_client.chat.completions.with_raw_response.create(**data, timeout=timeout)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/openai/_legacy_response.py\", line 369, in wrapped\n    return cast(LegacyAPIResponse[R], func(*args, **kwargs))\n                                      ~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/openai/_utils/_utils.py\", line 298, in wrapper\n    return func(*args, **kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/openai/resources/chat/completions/completions.py\", line 1284, in create\n    return self._post(\n           ~~~~~~~~~~^\n        \"/chat/completions\",\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<53 lines>...\n        stream_cls=Stream[ChatCompletionChunk],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/openai/_base_client.py\", line 1360, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/openai/_base_client.py\", line 1133, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided', 'type': 'incorrect_api_key_error'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 5555, in completion\n    response = _complete_custom_openai(_dispatch_ctx)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 2474, in _complete_custom_openai\n    raise e\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 2446, in _complete_custom_openai\n    response = openai_chat_completions.completion(\n        model=model,\n    ...<16 lines>...\n        shared_session=shared_session,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/openai/openai.py\", line 823, in completion\n    raise OpenAIError(\n    ...<4 lines>...\n    )\nlitellm.llms.openai.common_utils.OpenAIError: Error code: 401 - {'error': {'message': 'Incorrect API key provided', 'type': 'incorrect_api_key_error'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/run_ablation.py\", line 465, in _run\n    res = agent.solve(\n        env=isolated_env,\n        task_index=idx,\n        max_num_steps=args.max_agent_steps,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/ablation_agent.py\", line 89, in solve\n    env_reset_res = env.reset(task_index=task_index)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/base.py\", line 87, in reset\n    initial_observation = self.user.reset(instruction=self.task.instruction)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 167, in reset\n    return self.generate_next_message(self.messages)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 120, in generate_next_message\n    res = self._completion(request_messages)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 74, in _completion\n    res = completion(**kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/utils.py\", line 1578, in wrapper\n    raise e\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/utils.py\", line 1426, in wrapper\n    result = original_function(*args, **kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 5684, in completion\n    raise exception_type(\n          ~~~~~~~~~~~~~~^\n        model=model,\n        ^^^^^^^^^^^^\n    ...<3 lines>...\n        extra_kwargs=kwargs,\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2510, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2276, in exception_type\n    _map_openai_exception(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        model=model,\n        ^^^^^^^^^^^^\n    ...<5 lines>...\n        extra_information=extra_information,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 402, in _map_openai_exception\n    raise AuthenticationError(\n    ...<5 lines>...\n    )\nlitellm.exceptions.AuthenticationError: litellm.AuthenticationError: AuthenticationError: OpenAIException - Incorrect API key provided\n",
+        "user_api_records": [
+          {
+            "requested_at": "2026-12-21T16:05:47.655150+00:00",
+            "provider": "openai",
+            "model": "kimi-k3",
+            "requested_seed": 10,
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a user interacting with an agent.\n\nInstruction: Your user id is mia_li_3668. You want to fly from New York to Seattle on May 20 (one way). You do not want to fly before 11am est. You want to fly in economy. You prefer direct flights but one stopover also fine. If there are multiple options, you prefer the one with the lowest price. You have 3 baggages. You do not want insurance. You want to use your two certificates to pay. If only one certificate can be used, you prefer using the larger one, and pay the rest with your 7447 card. You are reactive to the agent and will not say anything that is not asked. Your birthday is in your user profile so you do not prefer to provide it.\n\nRules:\n- Just generate one line at a time to simulate the user's message.\n- Do not give away all the instruction at once. Only provide the information that is necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction. For example, if the agent asks for the order id but it is not mentioned in the instruction, do not make up an order id, just say you do not remember or have it.\n- If the instruction goal is satisified, generate '###STOP###' as a standalone message without anything else to end the conversation.\n- Do not repeat the exact instruction in the conversation. Instead, use your own words to convey the same information.\n- Try to make the conversation as natural as possible, and stick to the personalities in the instruction."
+              },
+              {
+                "role": "user",
+                "content": "Hi! How can I help you today?"
+              }
+            ],
+            "elapsed_ms": 507.614,
+            "error": {
+              "type": "AuthenticationError",
+              "message": "litellm.AuthenticationError: AuthenticationError: OpenAIException - Incorrect API key provided"
+            }
+          }
+        ]
+      },
+      "traj": [],
+      "trial": 0
+    }
+  ]
+}

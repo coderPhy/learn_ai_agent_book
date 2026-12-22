@@ -1,0 +1,67 @@
+{
+  "experiment_id": "2-4",
+  "created_at": "2026-12-21T23:52:53.991049+08:00",
+  "run_config": {
+    "model_provider": "openrouter",
+    "user_model_provider": "openrouter",
+    "model": "openai/gpt-4o-mini",
+    "user_model": "openai/gpt-4o-mini",
+    "num_trials": 1,
+    "env": "airline",
+    "agent_strategy": "tool-calling",
+    "temperature": 1.0,
+    "task_split": "test",
+    "start_index": 0,
+    "end_index": -1,
+    "task_ids": [
+      0
+    ],
+    "log_dir": "results_ablation/openrouter-baseline-task0",
+    "max_concurrency": 1,
+    "seed": 10,
+    "shuffle": 0,
+    "user_strategy": "llm",
+    "few_shot_displays_path": null
+  },
+  "ablation_config": {
+    "tone_style": "default",
+    "randomize_wiki": false,
+    "remove_tool_descriptions": false
+  },
+  "resume_receipt": null,
+  "results": [
+    {
+      "task_id": 0,
+      "reward": 0.0,
+      "info": {
+        "error": "litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This model is not available in your region.\",\"code\":403,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":4},{\"step\":\"Filter by Regional Surcharge\",\"endpoint_count\":3}],\"failed_routing_step\":\"Gate Endpoints with Geo Restrictions\"}}}",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 307, in _make_common_sync_call\n    response = sync_httpx_client.post(\n        url=api_base,\n    ...<4 lines>...\n        logging_obj=logging_obj,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 1195, in post\n    _raise_masked_sync_error(e, stream)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 434, in _raise_masked_sync_error\n    raise MaskedHTTPStatusError(e, message=_text, text=_text) from None\nlitellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '403 Forbidden' for url 'https://openrouter.ai/api/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 5592, in completion\n    response = _complete_openrouter(_dispatch_ctx)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 3254, in _complete_openrouter\n    response = base_llm_http_handler.completion(\n        model=model,\n    ...<14 lines>...\n        client=client,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 602, in completion\n    response = self._make_common_sync_call(\n        sync_httpx_client=sync_httpx_client,\n    ...<7 lines>...\n        logging_obj=logging_obj,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 324, in _make_common_sync_call\n    raise self._handle_error(e=e, provider_config=provider_config)\n          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 5732, in _handle_error\n    raise provider_config.get_error_class(\n    ...<3 lines>...\n    )\nlitellm.llms.openrouter.common_utils.OpenRouterException: {\"error\":{\"message\":\"This model is not available in your region.\",\"code\":403,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":4},{\"step\":\"Filter by Regional Surcharge\",\"endpoint_count\":3}],\"failed_routing_step\":\"Gate Endpoints with Geo Restrictions\"}}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/run_ablation.py\", line 465, in _run\n    res = agent.solve(\n        env=isolated_env,\n        task_index=idx,\n        max_num_steps=args.max_agent_steps,\n    )\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/ablation_agent.py\", line 89, in solve\n    env_reset_res = env.reset(task_index=task_index)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/base.py\", line 87, in reset\n    initial_observation = self.user.reset(instruction=self.task.instruction)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 167, in reset\n    return self.generate_next_message(self.messages)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 120, in generate_next_message\n    res = self._completion(request_messages)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/prompt-engineering/tau_bench/envs/user.py\", line 74, in _completion\n    res = completion(**kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/utils.py\", line 1578, in wrapper\n    raise e\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/utils.py\", line 1426, in wrapper\n    result = original_function(*args, **kwargs)\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/main.py\", line 5684, in completion\n    raise exception_type(\n          ~~~~~~~~~~~~~~^\n        model=model,\n        ^^^^^^^^^^^^\n    ...<3 lines>...\n        extra_kwargs=kwargs,\n        ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2510, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2450, in exception_type\n    _map_openrouter_exception(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        model=model,\n        ^^^^^^^^^^^^\n    ...<5 lines>...\n        extra_information=extra_information,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/.venv/lib/python3.13/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2142, in _map_openrouter_exception\n    raise APIError(\n    ...<6 lines>...\n    )\nlitellm.exceptions.APIError: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This model is not available in your region.\",\"code\":403,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":4},{\"step\":\"Filter by Regional Surcharge\",\"endpoint_count\":3}],\"failed_routing_step\":\"Gate Endpoints with Geo Restrictions\"}}}\n",
+        "user_api_records": [
+          {
+            "requested_at": "2026-12-21T15:52:53.451993+00:00",
+            "provider": "openrouter",
+            "model": "openai/gpt-4o-mini",
+            "requested_seed": 10,
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a user interacting with an agent.\n\nInstruction: Your user id is mia_li_3668. You want to fly from New York to Seattle on May 20 (one way). You do not want to fly before 11am est. You want to fly in economy. You prefer direct flights but one stopover also fine. If there are multiple options, you prefer the one with the lowest price. You have 3 baggages. You do not want insurance. You want to use your two certificates to pay. If only one certificate can be used, you prefer using the larger one, and pay the rest with your 7447 card. You are reactive to the agent and will not say anything that is not asked. Your birthday is in your user profile so you do not prefer to provide it.\n\nRules:\n- Just generate one line at a time to simulate the user's message.\n- Do not give away all the instruction at once. Only provide the information that is necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction. For example, if the agent asks for the order id but it is not mentioned in the instruction, do not make up an order id, just say you do not remember or have it.\n- If the instruction goal is satisified, generate '###STOP###' as a standalone message without anything else to end the conversation.\n- Do not repeat the exact instruction in the conversation. Instead, use your own words to convey the same information.\n- Try to make the conversation as natural as possible, and stick to the personalities in the instruction."
+              },
+              {
+                "role": "user",
+                "content": "Hi! How can I help you today?"
+              }
+            ],
+            "elapsed_ms": 533.023,
+            "error": {
+              "type": "APIError",
+              "message": "litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"This model is not available in your region.\",\"code\":403,\"metadata\":{\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":4},{\"step\":\"Filter by Regional Surcharge\",\"endpoint_count\":3}],\"failed_routing_step\":\"Gate Endpoints with Geo Restrictions\"}}}"
+            }
+          }
+        ]
+      },
+      "traj": [],
+      "trial": 0
+    }
+  ]
+}
