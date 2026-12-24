@@ -167,7 +167,9 @@ def run_claude(args, run_dir: Path, workspace: Path, official_skill: Path, proto
         json.dumps({"return_code": return_code}, indent=2), encoding="utf-8"
     )
 
-
+# run_dir: chapter2/agent-skills-ppt/runs/exp2-6-kimi-pptx-20261222-225645
+# workspace: chapter2/agent-skills-ppt/runs/exp2-6-kimi-pptx-20261222-225645/workspace
+# official_skill: ai-agent-book/chapter2/agent-skills-ppt/external/anthropics-skills/skills/pptx
 def run_kimi(args, run_dir: Path, workspace: Path, official_skill: Path, protocol: dict) -> None:
     kimi = protocol["runtime"]["alternate_runtimes"]["kimi"]
     binary = resolve_kimi_binary()

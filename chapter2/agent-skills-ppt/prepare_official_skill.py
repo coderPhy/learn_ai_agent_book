@@ -30,7 +30,12 @@ def prepare(destination: Path) -> dict:
     if not (destination / ".git").exists():
         destination.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "clone", "--filter=blob:none", "--no-checkout", repository, str(destination)])
-    run(["git", "fetch", "origin", revision], cwd=destination)
+    # Reuse a locally cached pinned commit. This keeps reruns working when the
+    # repository is already verified and GitHub is temporarily unreachable.
+    try:
+        run(["git", "cat-file", "-e", f"{revision}^{{commit}}"], cwd=destination)
+    except subprocess.CalledProcessError:
+        run(["git", "fetch", "origin", revision], cwd=destination)
     run(["git", "checkout", "--detach", revision], cwd=destination)
     head = run(["git", "rev-parse", "HEAD"], cwd=destination)
     if head != revision:
