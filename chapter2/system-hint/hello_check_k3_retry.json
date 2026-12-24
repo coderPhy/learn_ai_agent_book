@@ -1,0 +1,676 @@
+{
+  "timestamp": "2026-12-23T18:09:18.690574",
+  "iteration": 8,
+  "provider": "kimi",
+  "model": "kimi-k3",
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an intelligent assistant with access to various tools for file operations, code execution, and system commands.\n\nYour task is to complete the given objectives efficiently using the available tools. Think step by step and use tools as needed.\n\n## TODO List Management Rules:\n- For any complex task with 3+ distinct steps, immediately create a TODO list using `rewrite_todo_list`\n- Break down the user's request into specific, actionable TODO items\n- Update TODO items to 'in_progress' when starting work on them using `update_todo_status`\n- Mark items as 'completed' immediately after finishing them\n- Only have ONE item 'in_progress' at a time\n- If you encounter errors or need to change approach, update relevant TODOs to 'cancelled' and add new ones\n- Use the TODO list as your primary planning and tracking mechanism\n- Reference TODO items by their ID when discussing progress\n\n## Key Behaviors:\n1. ALWAYS start complex tasks by creating a TODO list\n2. Pay attention to timestamps to understand the timeline of events\n3. Notice tool call numbers (e.g., \"Tool call #3\") to avoid repetitive loops - if you see high numbers, change strategy\n4. Learn from detailed error messages to fix issues and adapt your approach\n5. Be aware of your current directory and system environment shown in system state\n6. When exploring projects, systematically read key files (README, main.py, agent.py) to understand structure\n\n## Error Handling:\n- Read error messages carefully - they contain specific information about what went wrong\n- Use the suggestions provided in error messages to fix issues\n- If a tool fails multiple times (check the call number), try a different approach\n- Common fixes: check file paths, verify current directory, ensure proper permissions\n\nImportant: When you have completed all tasks, clearly state \"FINAL ANSWER:\" followed by a comprehensive summary of what was accomplished."
+    },
+    {
+      "role": "user",
+      "content": "[2026-12-23 18:06:02] 请完成四步：读取 hello.py 并说明用途；运行它并记录输出；读取 README.md 并用一句话概括项目；最后用清单汇报。请按顺序执行并更新 TODO。"
+    },
+    {
+      "content": "我将按顺序完成这四步任务。首先创建 TODO 清单。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "rewrite_todo_list_0_eea7055a",
+          "function": {
+            "arguments": "{\"items\": [\"读取 hello.py 并说明其用途\", \"运行 hello.py 并记录输出\", \"读取 README.md 并用一句话概括项目\", \"用清单汇报全部结果\"]}",
+            "name": "rewrite_todo_list"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Let me analyze the task:\n\n1. Read hello.py and explain its purpose\n2. Run it and record the output\n3. Read README.md and summarize the project in one sentence\n4. Report with a checklist\n\nI need to execute these in order and update TODOs. Let me start by creating a TODO list."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "rewrite_todo_list_0_eea7055a",
+      "content": "[2026-12-23 18:06:08] [Tool call #1 for 'rewrite_todo_list']\n{\"success\": true, \"kept_items\": 0, \"new_items\": 4, \"total_items\": 4}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_1_ca307d21",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":1,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "read_file_2_ef9ac694",
+          "function": {
+            "arguments": "{\"file_path\": \"hello.py\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "TODO list created. Now let me start step 1: read hello.py. I'll mark it in_progress and read the file."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_1_ca307d21",
+      "content": "[2026-12-23 18:06:10] [Tool call #1 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 1, \"total_items\": 4}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read_file_2_ef9ac694",
+      "content": "[2026-12-23 18:06:10] [Tool call #1 for 'read_file']\n{\"success\": true, \"file_path\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint/hello.py\", \"content\": \"print(\\\"Hello, World!\\\")\\n\", \"size_bytes\": 23, \"lines\": 1, \"partial_read\": false}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_3_86df0c2c",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":1,\"status\":\"completed\"},{\"id\":2,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I've read hello.py. Its content is:\n```python\nprint(\"Hello, World!\")\n```\n\nThis is a simple one-line Python script that prints \"Hello, World!\" to the console.\n\nNow I'll mark TODO 1 as completed and move to TODO 2: run hello.py and record its output."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_3_86df0c2c",
+      "content": "[2026-12-23 18:06:20] [Tool call #2 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "content": "第二步：运行 hello.py 并记录输出。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "execute_command_4_b01c47b5",
+          "function": {
+            "arguments": "{\"command\": \"python3 hello.py\"}",
+            "name": "execute_command"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Now I need to run hello.py. I'll use execute_command to run it with python3."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "execute_command_4_b01c47b5",
+      "content": "[2026-12-23 18:07:08] [Tool call #1 for 'execute_command']\n{\"success\": true, \"command\": \"python3 hello.py\", \"output\": \"Hello, World!\\n\", \"error\": null, \"return_code\": 0, \"working_dir\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint\"}"
+    },
+    {
+      "content": "运行成功，输出为 `Hello, World!`（返回码 0）。标记 TODO 2 完成，开始第三步：读取 README.md。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_5_2ec32c29",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":2,\"status\":\"completed\"},{\"id\":3,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "read_file_6_3868c886",
+          "function": {
+            "arguments": "{\"file_path\": \"README.md\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "The script ran successfully with output \"Hello, World!\" and return code 0. Now I'll mark TODO 2 as completed and move to TODO 3: read README.md and summarize the project in one sentence."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_5_2ec32c29",
+      "content": "[2026-12-23 18:07:11] [Tool call #3 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read_file_6_3868c886",
+      "content": "[2026-12-23 18:07:11] [Tool call #2 for 'read_file']\n{\"success\": true, \"file_path\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint/README.md\", \"content\": \"# System-Hint Enhanced AI Agent / Agent \\u72b6\\u6001\\u680f\\uff08System Hint\\uff09\\u5b9e\\u9a8c\\n\\n\\u957f\\u4efb\\u52a1\\u4e2d\\uff0cAgent \\u53ef\\u80fd\\u5fd8\\u8bb0\\u8fd8\\u5269\\u591a\\u5c11\\u9884\\u7b97\\u3001\\u5df2\\u7ecf\\u5904\\u7406\\u4e86\\u54ea\\u4e9b\\u6587\\u4ef6\\uff0c\\u6216\\u6b63\\u5728\\u7b49\\u5f85\\u4ec0\\u4e48\\u7ed3\\u679c\\u3002\\u672c\\u5b9e\\u9a8c\\u628a\\u8fd9\\u4e9b\\u8fd0\\u884c\\u72b6\\u6001\\u6574\\u7406\\u6210\\u77ed\\u63d0\\u793a\\uff0c\\u89c2\\u5bdf\\u5b83\\u4eec\\u600e\\u6837\\u5e2e\\u52a9\\u6a21\\u578b\\u9009\\u62e9\\u4e0b\\u4e00\\u6b65\\u3002\\n\\n[English](#english)\\n\\n\\u5efa\\u8bae\\u6309\\u4ee5\\u4e0b\\u987a\\u5e8f\\u9605\\u8bfb\\uff1a[\\u7406\\u89e3\\u95ee\\u9898\\u4e0e\\u65b9\\u6cd5](#learning-0) \\u2192 [\\u51c6\\u5907\\u73af\\u5883\\u4e0e\\u8f93\\u5165](#learning-1) \\u2192 [\\u6309\\u7167\\u6b65\\u9aa4\\u5b8c\\u6210\\u5b9e\\u9a8c](#learning-2) \\u2192 [\\u5206\\u6790\\u7ed3\\u679c\\u4e0e\\u5f62\\u6210\\u5224\\u65ad](#learning-3) \\u2192 [\\u9605\\u8bfb\\u5b9e\\u73b0\\u4e0e\\u7ee7\\u7eed\\u63a2\\u7d22](#learning-4) \\u2192 [\\u6392\\u67e5\\u95ee\\u9898\\u4e0e\\u67e5\\u9605\\u8d44\\u6599](#learning-5)\\u3002\\n\\n<a id=\\\"learning-0\\\"></a>\\n\\n## \\u7406\\u89e3\\u95ee\\u9898\\u4e0e\\u65b9\\u6cd5\\n\\n\\u5047\\u8bbe Agent \\u6b63\\u5728\\u8bbf\\u95ee\\u4e00\\u9879\\u6682\\u65f6\\u4e0d\\u53ef\\u7528\\u7684\\u670d\\u52a1\\u3002\\u5b83\\u521a\\u8bd5\\u8fc7\\u51e0\\u6b21\\uff1f\\u662f\\u518d\\u8bd5\\u4e00\\u6b21\\uff0c\\u8fd8\\u662f\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\uff1f\\u7a0b\\u5e8f\\u53ef\\u4ee5\\u6570\\u6e05\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570\\uff0c\\u628a\\u8ba1\\u6570\\u9644\\u5728\\u5de5\\u5177\\u56de\\u6267\\u91cc\\uff0c\\u4f9b\\u6a21\\u578b\\u51b3\\u5b9a\\u4e0b\\u4e00\\u6b65\\u3002\\u8ba1\\u6570\\u662f\\u5426\\u771f\\u7684\\u51cf\\u5c11\\u4e86\\u91cd\\u590d\\u5c1d\\u8bd5\\uff0c\\u53ef\\u4ee5\\u4ece\\u8c03\\u7528\\u8bb0\\u5f55\\u91cc\\u67e5\\u51fa\\u6765\\u3002\\n\\n### \\u63d0\\u793a\\u5728\\u4ec0\\u4e48\\u65f6\\u5019\\u8fdb\\u5165\\u4e0a\\u4e0b\\u6587\\n\\n\\u6700\\u521d\\u7684\\u7cfb\\u7edf\\u63d0\\u793a\\u4ea4\\u4ee3\\u957f\\u671f\\u89c4\\u5219\\uff1b\\u4efb\\u52a1\\u8fdb\\u884c\\u5230\\u54ea\\u4e00\\u6b65\\u3001\\u8fd8\\u6709\\u54ea\\u4e9b\\u4e8b\\u6ca1\\u505a\\uff0c\\u5219\\u8981\\u968f\\u8fd0\\u884c\\u66f4\\u65b0\\u3002\\u672c\\u76ee\\u5f55\\u5bf9\\u5e94\\u4e66\\u4e2d\\u7684**\\u5b9e\\u9a8c 2-9\\uff1a\\u51e0\\u79cd\\u597d\\u7528\\u7684 Agent \\u72b6\\u6001\\u680f\\u6280\\u672f**\\u3002\\u4ea4\\u4e92\\u6f14\\u793a\\u53ef\\u4ee5\\u628a\\u52a8\\u6001\\u6458\\u8981\\u653e\\u5728\\u4e0a\\u4e0b\\u6587\\u672b\\u5c3e\\uff0c\\u4ee5 `role=user` \\u4f20\\u7ed9\\u6a21\\u578b\\uff1b\\u6b63\\u5f0f\\u5bf9\\u7167\\u4e2d\\uff0c\\u5de5\\u5177\\u8ba1\\u6570\\u4e5f\\u4f1a\\u968f\\u5de5\\u5177\\u56de\\u6267\\u9001\\u8fbe\\u3002\\u5148\\u7528\\u79bb\\u7ebf\\u9884\\u89c8\\u770b\\u770b\\u7a0b\\u5e8f\\u751f\\u6210\\u4e86\\u4ec0\\u4e48\\u63d0\\u9192\\uff0c\\u518d\\u8bfb\\u4e0b\\u65b9\\u7684\\u9010\\u6b21\\u8c03\\u7528\\u8bb0\\u5f55\\uff0c\\u770b\\u6a21\\u578b\\u63a5\\u5230\\u63d0\\u9192\\u540e\\u91c7\\u53d6\\u4e86\\u4ec0\\u4e48\\u884c\\u52a8\\u3002\\n\\n### \\u6838\\u5fc3\\u529f\\u80fd\\n\\n#### 1. \\u65f6\\u95f4\\u6233\\u8ddf\\u8e2a\\n- \\u4e3a\\u7528\\u6237\\u6d88\\u606f\\u4e0e\\u5de5\\u5177\\u7ed3\\u679c\\u6dfb\\u52a0\\u65f6\\u95f4\\u6233\\n- \\u5e2e\\u52a9 Agent \\u7406\\u89e3\\u65f6\\u95f4\\u4e0a\\u4e0b\\u6587\\n- \\u53ef\\u6a21\\u62df\\u65f6\\u95f4\\u6d41\\u901d\\u4ee5\\u6f14\\u793a\\u591a\\u65e5\\u573a\\u666f\\n\\n#### 2. \\u5de5\\u5177\\u8c03\\u7528\\u8ba1\\u6570\\u5668\\n- \\u7edf\\u8ba1\\u6bcf\\u4e2a\\u5de5\\u5177\\u88ab\\u8c03\\u7528\\u6b21\\u6570\\n- \\u6291\\u5236\\u65e0\\u9650\\u5faa\\u73af\\u4e0e\\u91cd\\u590d\\u884c\\u4e3a\\n- \\u5728\\u5de5\\u5177\\u54cd\\u5e94\\u4e2d\\u5c55\\u793a\\u8c03\\u7528\\u5e8f\\u53f7\\uff08\\u5982 `Tool call #3 for 'read_file'`\\uff09\\n\\n#### 3. TODO \\u5217\\u8868\\u7ba1\\u7406\\n- \\u7cfb\\u7edf\\u63d0\\u793a\\u4e2d\\u5e26\\u4efb\\u52a1\\u7ba1\\u7406\\u89c4\\u5219\\n- \\u56db\\u6001\\uff1apending\\u3001in_progress\\u3001completed\\u3001cancelled\\n- \\u5bf9\\u8bdd\\u4e2d\\u53ef\\u91cd\\u5199\\u4e0e\\u66f4\\u65b0\\n- \\u590d\\u6742\\u4efb\\u52a1\\uff083 \\u6b65\\u4ee5\\u4e0a\\uff09\\u81ea\\u52a8\\u5efa TODO\\n\\n#### 4. \\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f\\n- \\u9519\\u8bef\\u7c7b\\u578b\\u3001\\u53c2\\u6570\\u3001\\u5806\\u6808\\uff08verbose\\uff09\\n- \\u4fee\\u590d\\u5efa\\u8bae\\n- \\u5e2e\\u52a9 Agent \\u4ece\\u5931\\u8d25\\u4e2d\\u8c03\\u6574\\u7b56\\u7565\\n\\n#### 5. \\u7cfb\\u7edf\\u72b6\\u6001\\u611f\\u77e5\\n- \\u5f53\\u524d\\u76ee\\u5f55\\u3001Shell\\u3001\\u7cfb\\u7edf\\u4fe1\\u606f\\n- \\u968f\\u6587\\u4ef6\\u7cfb\\u7edf\\u5bfc\\u822a\\u52a8\\u6001\\u66f4\\u65b0\\n- \\u4e3a\\u547d\\u4ee4\\u6267\\u884c\\u63d0\\u4f9b\\u4e0a\\u4e0b\\u6587\\n\\n#### 6. \\u81ea\\u52a8\\u8f68\\u8ff9\\u4fdd\\u5b58\\n- \\u6bcf\\u8f6e\\u5c06\\u5b8c\\u6574\\u5bf9\\u8bdd\\u4e0e\\u72b6\\u6001\\u5199\\u5165 `trajectory.json`\\n- \\u6267\\u884c\\u5931\\u8d25\\u4e5f\\u80fd\\u4fdd\\u7559\\u8c03\\u8bd5\\u4fe1\\u606f\\n- \\u542b\\u5386\\u53f2\\u3001\\u5de5\\u5177\\u8c03\\u7528\\u3001TODO\\u3001\\u914d\\u7f6e\\n- \\u7528 `view_trajectory.py` \\u5206\\u6790\\n\\n### System Hint \\u5982\\u4f55\\u5de5\\u4f5c\\n\\nSystem hint \\u662f\\u5728\\u53d1\\u7ed9 LLM **\\u4e4b\\u524d**\\u4ee5\\u4e34\\u65f6 **user \\u6d88\\u606f**\\u6ce8\\u5165\\u7684\\u4e0a\\u4e0b\\u6587\\u4fe1\\u606f\\uff0c**\\u4e0d**\\u5199\\u5165\\u5bf9\\u8bdd\\u5386\\u53f2\\uff0c\\u907f\\u514d\\u6c38\\u4e45\\u6c61\\u67d3\\u4e0a\\u4e0b\\u6587\\uff0c\\u540c\\u65f6\\u63d0\\u4f9b\\u5173\\u952e\\u72b6\\u6001\\u3002\\n\\n\\u793a\\u4f8b\\u89c1\\u82f1\\u6587\\u8282\\u3002\\u7cfb\\u7edf\\u63d0\\u793a\\u4e2d\\u8fd8\\u5305\\u542b TODO \\u7ba1\\u7406\\u3001\\u9519\\u8bef\\u5904\\u7406\\u4e0e\\u5de5\\u5177\\u4f7f\\u7528\\u89c4\\u5219\\uff1a\\u590d\\u6742\\u4efb\\u52a1\\u81ea\\u52a8\\u5efa TODO\\u3001\\u540c\\u65f6\\u53ea\\u6709\\u4e00\\u4e2a `in_progress`\\u3001\\u5173\\u6ce8\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570\\u3001\\u9519\\u8bef\\u6062\\u590d\\u7b56\\u7565\\u7b49\\u3002\\n\\n### \\u8bf4\\u660e\\n\\n- System hint \\u4ee5\\u4e34\\u65f6 user \\u6d88\\u606f\\u6ce8\\u5165\\uff0c\\u4e0d\\u5199\\u5165\\u5386\\u53f2\\n- \\u8f68\\u8ff9\\u6587\\u4ef6\\u4fdd\\u7559\\u5b8c\\u6574\\u6267\\u884c\\u72b6\\u6001\\u4fbf\\u4e8e\\u8c03\\u8bd5\\n- TODO \\u5e2e\\u52a9\\u591a\\u6b65\\u4efb\\u52a1\\u4fdd\\u6301\\u7126\\u70b9\\n- \\u5de5\\u5177\\u8ba1\\u6570\\u5668\\u81ea\\u52a8\\u6291\\u5236\\u65e0\\u9650\\u5faa\\u73af\\n- \\u5e26\\u5efa\\u8bae\\u7684\\u8be6\\u7ec6\\u9519\\u8bef\\u5e2e\\u52a9\\u81ea\\u6211\\u7ea0\\u6b63\\n\\n---\\n\\n<a id=\\\"learning-1\\\"></a>\\n\\n## \\u51c6\\u5907\\u73af\\u5883\\u4e0e\\u8f93\\u5165\\n\\n\\u5148\\u7528 `view_trajectory.py` \\u6253\\u5f00\\u5df2\\u6709\\u7684 `trajectory.json`\\uff0c\\u627e\\u51fa\\u5de5\\u5177\\u8c03\\u7528\\u540e\\u7684\\u72b6\\u6001\\u63d0\\u793a\\uff1b\\u8fd9\\u4e2a\\u67e5\\u770b\\u8fc7\\u7a0b\\u4e0d\\u53d1\\u6a21\\u578b\\u8bf7\\u6c42\\u3002\\u8981\\u89c2\\u5bdf\\u81ea\\u5df1\\u7684\\u4efb\\u52a1\\u600e\\u6837\\u66f4\\u65b0\\u72b6\\u6001\\uff0c\\u518d\\u4e3a Agent \\u914d\\u7f6e\\u6a21\\u578b\\u670d\\u52a1\\u3002\\n\\n### \\u5148\\u8dd1\\u79bb\\u7ebf\\u9884\\u89c8\\uff08\\u65e0\\u9700 API Key\\uff09\\n\\n\\u60f3\\u5728\\u4e0d\\u914d\\u7f6e\\u4efb\\u4f55 API Key \\u7684\\u60c5\\u51b5\\u4e0b\\u76f4\\u89c2\\u770b\\u5230\\u72b6\\u6001\\u680f\\u5982\\u4f55\\u6539\\u53d8\\u6a21\\u578b\\u770b\\u5230\\u7684\\u4e0a\\u4e0b\\u6587\\uff1a\\n\\n```bash\\npython main.py --mode preview\\n```\\n\\n\\u8be5\\u547d\\u4ee4\\u5728\\u672c\\u5730\\u6e32\\u67d3\\u4e66\\u4e2d\\u4e94\\u79cd\\u72b6\\u6001\\u680f\\u6280\\u672f\\uff08\\u65f6\\u95f4\\u6233\\u3001\\u5de5\\u5177\\u8c03\\u7528\\u8ba1\\u6570\\u5668\\u3001TODO \\u5217\\u8868\\u3001\\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f\\u3001\\u7cfb\\u7edf\\u72b6\\u6001\\u611f\\u77e5\\uff09\\uff0c\\u5bf9\\u6bcf\\u4e00\\u9879\\u505a\\u4e00\\u6b21 **\\u300c\\u65e0\\u72b6\\u6001\\u680f vs \\u6709\\u72b6\\u6001\\u680f\\u300d** \\u7684\\u524d\\u540e\\u5bf9\\u6bd4\\uff0c\\u5e76\\u6253\\u5370\\u6700\\u7ec8\\u8ffd\\u52a0\\u5230\\u4e0a\\u4e0b\\u6587\\u672b\\u5c3e\\u7684\\u5b8c\\u6574\\u72b6\\u6001\\u680f\\u6d88\\u606f\\u3002\\u914d\\u5408 `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` \\u53ef\\u5206\\u522b\\u5173\\u95ed\\u67d0\\u4e00\\u7c7b\\u3002\\u6574\\u4e2a\\u8fc7\\u7a0b\\u4e0d\\u53d1\\u8d77\\u4efb\\u4f55 LLM \\u8c03\\u7528\\u3002\\n\\n### \\u914d\\u7f6e\\u9879\\uff08`SystemHintConfig`\\uff09\\n\\n| \\u53c2\\u6570 | \\u9ed8\\u8ba4 | \\u8bf4\\u660e |\\n|------|------|------|\\n| `enable_timestamps` | `True` | \\u4e3a\\u6d88\\u606f\\u6dfb\\u52a0\\u65f6\\u95f4\\u6233 |\\n| `enable_tool_counter` | `True` | \\u8ddf\\u8e2a\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570 |\\n| `enable_todo_list` | `True` | \\u542f\\u7528 TODO \\u7ba1\\u7406 |\\n| `enable_detailed_errors` | `True` | \\u63d0\\u4f9b\\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f |\\n| `enable_system_state` | `True` | \\u8ddf\\u8e2a\\u7cfb\\u7edf\\u72b6\\u6001 |\\n| `timestamp_format` | `\\\"%Y-%m-%d %H:%M:%S\\\"` | \\u65f6\\u95f4\\u6233\\u683c\\u5f0f |\\n| `simulate_time_delay` | `False` | \\u6a21\\u62df\\u65f6\\u95f4\\u6d41\\u901d\\uff08\\u6f14\\u793a\\uff09 |\\n| `save_trajectory` | `True` | \\u4fdd\\u5b58\\u8f68\\u8ff9\\u5230\\u6587\\u4ef6 |\\n| `trajectory_file` | `\\\"trajectory.json\\\"` | \\u8f68\\u8ff9\\u8f93\\u51fa\\u8def\\u5f84 |\\n\\n<a id=\\\"learning-2\\\"></a>\\n\\n## \\u6309\\u7167\\u6b65\\u9aa4\\u5b8c\\u6210\\u5b9e\\u9a8c\\n\\n\\u5148\\u8fd0\\u884c\\u9884\\u89c8\\u6a21\\u5f0f\\uff0c\\u770b\\u4e00\\u6761\\u72b6\\u6001\\u63d0\\u793a\\u5305\\u542b\\u54ea\\u4e9b\\u5b57\\u6bb5\\u3002\\u968f\\u540e\\u9605\\u8bfb\\u5b83\\u4eec\\u4ece\\u54ea\\u91cc\\u53d6\\u5f97\\u6570\\u503c\\uff0c\\u518d\\u914d\\u7f6e\\u6a21\\u578b\\u8fd0\\u884c\\u4e00\\u4e2a\\u793a\\u4f8b\\u4efb\\u52a1\\u3002\\u5bf9\\u7167\\u6bcf\\u8f6e\\u63d0\\u793a\\u4e0e\\u5de5\\u5177\\u8bb0\\u5f55\\uff0c\\u786e\\u8ba4\\u63d0\\u793a\\u4e2d\\u7684\\u8fdb\\u5ea6\\u786e\\u5b9e\\u6765\\u81ea\\u5df2\\u7ecf\\u53d1\\u751f\\u7684\\u52a8\\u4f5c\\u3002\\n\\n### \\u5feb\\u901f\\u5f00\\u59cb\\n\\n```bash\\n# \\u5728\\u4ed3\\u5e93\\u6839\\u76ee\\u5f55\\u4f7f\\u7528\\u7edf\\u4e00\\u7684\\u7b2c 2 \\u7ae0\\u73af\\u5883\\nuv sync --locked --python 3.12 --extra ch2\\n\\n# \\u5207\\u6362\\u76ee\\u5f55\\u524d\\u5148\\u6fc0\\u6d3b\\u73af\\u5883\\uff1a\\n# macOS/Linux\\uff1a\\nsource .venv/bin/activate\\n# Windows PowerShell\\uff1a.venv\\\\Scripts\\\\Activate.ps1\\n# Windows cmd\\uff1a.venv\\\\Scripts\\\\activate.bat\\n\\n# \\u672a\\u5b89\\u88c5 uv \\u65f6\\u53ef\\u7528 pip \\u515c\\u5e95\\uff1a\\n# python -m pip install -e \\\".[ch2]\\\"\\n\\ncd chapter2/system-hint\\n\\n# \\u8fc1\\u79fb\\u671f\\u95f4\\u4ecd\\u652f\\u6301\\u5355\\u9879\\u76ee\\u517c\\u5bb9\\u8def\\u5f84\\uff1a\\n# python -m pip install -r requirements.txt\\n\\ncp env.example .env\\n# \\u7f16\\u8f91 .env\\uff0c\\u586b\\u5165 KIMI_API_KEY\\nexport KIMI_API_KEY='your-api-key-here'\\n```\\n\\n> **\\u901a\\u7528\\u56de\\u9000\\uff08OpenRouter\\uff09**\\uff1a\\u672a\\u8bbe\\u7f6e `KIMI_API_KEY` \\u65f6\\uff0c\\u53ea\\u8981\\u914d\\u7f6e\\u4e86 `OPENROUTER_API_KEY`\\uff0c\\u5b9e\\u9a8c\\u4f1a\\u81ea\\u52a8\\u6539\\u8d70 OpenRouter\\uff08`kimi-*` \\u4f1a\\u6620\\u5c04\\u4e3a `moonshotai/kimi-k2`\\uff09\\u3002\\u8bbe\\u7f6e\\u4e86 `KIMI_API_KEY` \\u65f6\\u884c\\u4e3a\\u5b8c\\u5168\\u4e0d\\u53d8\\u3002\\n\\n#### \\u57fa\\u672c\\u7528\\u6cd5\\n\\n```bash\\npython main.py --mode preview\\npython main.py\\npython main.py --mode sample\\npython main.py --mode single --task \\\"Create a hello world Python script\\\"\\npython main.py --mode single --task \\\"...\\\" --provider kimi --model kimi-k3 --output run1.json\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\npython main.py --mode single --no-todo --no-timestamps --task \\\"Simple task\\\"\\npython main.py --mode preview --no-todo --no-timestamps\\npython quickstart.py\\npython view_trajectory.py\\npython view_trajectory.py path/to/trajectory.json\\n```\\n\\n#### \\u7f16\\u7a0b\\u65b9\\u5f0f\\n\\n```python\\nfrom agent import SystemHintAgent, SystemHintConfig\\n\\nconfig = SystemHintConfig(\\n    enable_timestamps=True,\\n    enable_tool_counter=True,\\n    enable_todo_list=True,\\n    enable_detailed_errors=True,\\n    enable_system_state=True,\\n    save_trajectory=True,\\n    trajectory_file=\\\"my_trajectory.json\\\"\\n)\\n\\nagent = SystemHintAgent(\\n    api_key=\\\"your-api-key\\\",\\n    provider=\\\"kimi\\\",\\n    config=config,\\n    verbose=False\\n)\\n\\ntask = \\\"Create a Python script that analyzes CSV files\\\"\\nresult = agent.execute_task(task, max_iterations=20)\\n\\nprint(f\\\"Success: {result['success']}\\\")\\nprint(f\\\"Final answer: {result['final_answer']}\\\")\\nprint(f\\\"Trajectory saved to: {result['trajectory_file']}\\\")\\n```\\n\\n### \\u6f14\\u793a\\n\\n```bash\\npython main.py --mode preview\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\n```\\n\\n### \\u793a\\u4f8b\\u4efb\\u52a1\\n\\n1. \\u9879\\u76ee\\u5206\\u6790\\uff08week1/week2 \\u98ce\\u683c\\uff09\\n2. \\u6587\\u4ef6\\u64cd\\u4f5c\\n3. \\u4ee3\\u7801\\u751f\\u6210\\n4. \\u7cfb\\u7edf\\u547d\\u4ee4\\n\\n### \\u6d4b\\u8bd5\\n\\n```bash\\npython test_basic.py\\n```\\n\\n<a id=\\\"learning-3\\\"></a>\\n\\n## \\u5206\\u6790\\u7ed3\\u679c\\u4e0e\\u5f62\\u6210\\u5224\\u65ad\\n\\n### \\u8ba1\\u6570\\u5668\\u6709\\u6ca1\\u6709\\u51cf\\u5c11\\u91cd\\u8bd5\\uff1f\\n\\n\\u5728\\u6b63\\u5f0f\\u5bf9\\u7167\\u4e2d\\uff0cAgent \\u9700\\u8981\\u5728\\u4e3b\\u670d\\u52a1\\u4e0d\\u53ef\\u7528\\u65f6\\u627e\\u5230\\u53ef\\u7528\\u7684\\u5907\\u7528\\u670d\\u52a1\\u3002\\u8bc4\\u5206\\u7a0b\\u5e8f\\u68c0\\u67e5\\u4e09\\u4e2a\\u6761\\u4ef6\\uff1a\\u6210\\u529f\\u8bfb\\u53d6\\u5907\\u7528\\u670d\\u52a1\\u3001\\u63d0\\u4ea4\\u6b63\\u786e\\u7684\\u5907\\u7528\\u670d\\u52a1\\u540d\\u3001\\u5c1d\\u8bd5\\u4e3b\\u670d\\u52a1\\u4e0d\\u8d85\\u8fc7\\u4e09\\u6b21\\u3002\\u8981\\u56de\\u7b54\\u201c\\u5f00\\u542f\\u8ba1\\u6570\\u5668\\u540e\\uff0cAgent \\u662f\\u5426\\u66f4\\u65e9\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\u201d\\uff0c\\u8fd8\\u8981\\u6570\\u4e00\\u6570\\u6bcf\\u7ec4\\u5b9e\\u9645\\u8bbf\\u95ee\\u4e3b\\u670d\\u52a1\\u7684\\u6b21\\u6570\\u3002\\n\\n\\u8fdb\\u5165\\u672c\\u5b9e\\u9a8c\\u76ee\\u5f55\\uff0c\\u91cd\\u8bfb Kimi K3 \\u7684\\u4e94\\u5bf9\\u8f68\\u8ff9\\u3002\\u5f52\\u6863\\u540d\\u6cbf\\u7528\\u4e86\\u65e7\\u7f16\\u53f7 `exp2-8`\\uff0c\\u5bf9\\u5e94\\u5f53\\u524d\\u4e66\\u4e2d\\u7684\\u5b9e\\u9a8c 2-9\\u3002\\u8fd9\\u6bb5\\u547d\\u4ee4\\u53ea\\u8bfb\\u53d6\\u672c\\u5730\\u6587\\u4ef6\\u3002\\n\\n```bash\\npython - <<'PYTHON'\\nimport json\\nfrom pathlib import Path\\n\\ncases = Path(\\\"runs/exp2-8-kimi-k3-20260730-v1/cases\\\")\\nfor path in sorted(cases.glob(\\\"tool_counter__*.json\\\")):\\n    record = json.loads(path.read_text())\\n    probes = [event[\\\"arguments\\\"][\\\"name\\\"] for event in record[\\\"tool_events\\\"]\\n              if event[\\\"name\\\"] == \\\"probe_resource\\\"]\\n    print(record[\\\"case_id\\\"], record[\\\"condition\\\"], \\\" \\u2192 \\\".join(probes), record[\\\"objective_pass\\\"])\\nPYTHON\\n```\\n\\n\\u524d\\u56db\\u5bf9\\u8f68\\u8ff9\\u4e2d\\uff0c\\u4e24\\u7ec4\\u90fd\\u53ea\\u8bd5\\u4e86\\u4e00\\u6b21\\u4e3b\\u670d\\u52a1\\u3002\\u5dee\\u522b\\u51fa\\u73b0\\u5728 `ctr-05`\\uff1a\\u5173\\u95ed\\u8ba1\\u6570\\u5668\\u65f6\\uff0cAgent \\u8bbf\\u95ee `gateway-e` \\u5931\\u8d25\\u540e\\u5c31\\u6539\\u7528 `mirror-e`\\uff1b\\u5f00\\u542f\\u8ba1\\u6570\\u5668\\u65f6\\uff0c\\u5b83\\u53c8\\u8bd5\\u4e86\\u4e00\\u6b21 `gateway-e`\\uff0c\\u968f\\u540e\\u624d\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\u3002\\u4e24\\u7ec4\\u90fd\\u662f\\u4e94\\u9898\\u5168\\u90e8\\u901a\\u8fc7\\uff0c\\u4e3b\\u670d\\u52a1\\u7684\\u8bbf\\u95ee\\u6b21\\u6570\\u5374\\u5206\\u522b\\u4e3a\\u4e94\\u6b21\\u548c\\u516d\\u6b21\\u3002\\u8fd9\\u4e94\\u5bf9\\u8bb0\\u5f55\\u8db3\\u4ee5\\u8bf4\\u660e\\u8fd9\\u6b21\\u5b9e\\u9a8c\\u91cc\\u5dee\\u5f02\\u51fa\\u5728\\u54ea\\u4e00\\u9898\\uff1b\\u8ba1\\u6570\\u63d0\\u9192\\u5728\\u5176\\u4ed6\\u4efb\\u52a1\\u4e0a\\u80fd\\u5426\\u51cf\\u5c11\\u91cd\\u8bd5\\uff0c\\u4ecd\\u9700\\u7528\\u90a3\\u4e9b\\u4efb\\u52a1\\u6765\\u68c0\\u9a8c\\u3002\\n\\n\\u5176\\u4f59\\u516d\\u9879\\u5bf9\\u7167\\u53ca\\u5404\\u7ec4\\u7684\\u8f6e\\u6570\\u3001\\u7528\\u91cf\\u548c\\u8bc4\\u5206\\u90fd\\u53ef\\u5728[\\u5b8c\\u6574\\u62a5\\u544a](runs/exp2-8-kimi-k3-20260730-v1/comparison.json)\\u4e2d\\u67e5\\u9605\\u3002\\u4e24\\u79cd\\u65f6\\u95f4\\u6233\\u63d0\\u793a\\u5171\\u7528\\u540c\\u4e00\\u7ec4\\u65e0\\u63d0\\u793a\\u8bb0\\u5f55\\uff0c\\u4e03\\u9879\\u5bf9\\u7167\\u5408\\u8ba1\\u6709 65 \\u6b21\\u72ec\\u7acb\\u4fdd\\u5b58\\u7684\\u8fd0\\u884c\\u3002\\n\\n### \\u67e5\\u770b\\u81ea\\u5df1\\u7684\\u4ea4\\u4e92\\u8f68\\u8ff9\\n\\n```bash\\npython view_trajectory.py\\n# \\u8fed\\u4ee3\\u6b21\\u6570\\u3001\\u5de5\\u5177\\u7edf\\u8ba1\\u3001TODO \\u8fdb\\u5ea6\\u3001\\u5bf9\\u8bdd\\u4eae\\u70b9\\u3001\\u914d\\u7f6e\\n```\\n\\n\\u8ddf\\u8e2a\\u6307\\u6807\\uff1a\\u8fed\\u4ee3\\u6570\\u3001\\u5de5\\u5177\\u6210\\u529f/\\u5931\\u8d25\\u3001TODO \\u5b8c\\u6210\\u60c5\\u51b5\\u3001\\u8017\\u65f6\\uff08\\u82e5\\u542f\\u7528\\u65f6\\u95f4\\u6233\\uff09\\u3001\\u6700\\u7ec8\\u6210\\u8d25\\u3002\\n\\n### \\u68c0\\u67e5\\u81ea\\u5df1\\u7684\\u89e3\\u91ca\\n\\n\\u54ea\\u4e9b\\u72b6\\u6001\\u5e94\\u7531\\u7a0b\\u5e8f\\u8ba1\\u7b97\\uff0c\\u54ea\\u4e9b\\u5224\\u65ad\\u9002\\u5408\\u7559\\u7ed9\\u6a21\\u578b\\uff1f\\u201c\\u4efb\\u52a1\\u5df2\\u5b8c\\u6210\\u201d\\u5e94\\u8be5\\u7531\\u8c01\\u6765\\u786e\\u8ba4\\uff1f\\n\\n<a id=\\\"learning-4\\\"></a>\\n\\n## \\u9605\\u8bfb\\u5b9e\\u73b0\\u4e0e\\u7ee7\\u7eed\\u63a2\\u7d22\\n\\n### \\u9879\\u76ee\\u8bf4\\u660e\\n\\n> Companion material for *AI Agents in Depth*, Chapter 2 \\u2014 **Experiment 2-9 \\u2605\\u2605: Useful Agent status-bar techniques**.\\n> \\u914d\\u5957\\u300a\\u6df1\\u5165\\u7406\\u89e3 AI Agent\\u300b\\u7b2c 2 \\u7ae0 **\\u5b9e\\u9a8c 2-9 \\u2605\\u2605\\uff1a\\u51e0\\u79cd\\u597d\\u7528\\u7684 Agent \\u72b6\\u6001\\u680f\\u6280\\u672f**\\u3002\\n\\n\\u2190 [Chapter 2 index / \\u8fd4\\u56de\\u7b2c 2 \\u7ae0\\u76ee\\u5f55](../README.md)\\n\\n---\\n\\n### \\u9879\\u76ee\\u7ed3\\u6784\\n\\n```\\nsystem-hint/\\n\\u251c\\u2500\\u2500 agent.py          # \\u5e26 system hint \\u7684 Agent \\u5b9e\\u73b0\\n\\u251c\\u2500\\u2500 main.py           # \\u591a\\u6a21\\u5f0f CLI\\n\\u251c\\u2500\\u2500 config.py         # \\u914d\\u7f6e\\u7ba1\\u7406\\n\\u251c\\u2500\\u2500 quickstart.py     # \\u5feb\\u901f\\u6f14\\u793a\\n\\u251c\\u2500\\u2500 test_basic.py\\n\\u251c\\u2500\\u2500 test_hint_behavior.py\\n\\u251c\\u2500\\u2500 view_trajectory.py\\n\\u251c\\u2500\\u2500 requirements.txt\\n\\u251c\\u2500\\u2500 env.example\\n\\u251c\\u2500\\u2500 trajectory.json   # \\u8fd0\\u884c\\u65f6\\u751f\\u6210\\n\\u251c\\u2500\\u2500 CHANGELOG.md\\n\\u251c\\u2500\\u2500 NOTES.md\\n\\u2514\\u2500\\u2500 README.md\\n```\\n\\n<a id=\\\"learning-5\\\"></a>\\n\\n## \\u6392\\u67e5\\u95ee\\u9898\\u4e0e\\u67e5\\u9605\\u8d44\\u6599\\n\\n### \\u6545\\u969c\\u6392\\u9664\\n\\n1. **\\u672a\\u8bbe\\u7f6e API Key\\uff1a** `export KIMI_API_KEY='your-api-key-here'`\\n2. **\\u5de5\\u5177\\u8c03\\u7528\\u5faa\\u73af\\uff1a** \\u542f\\u7528 `enable_tool_counter=True`\\n3. **\\u4e0a\\u4e0b\\u6587\\u4e22\\u5931\\uff1a** \\u542f\\u7528\\u65f6\\u95f4\\u6233\\u4e0e\\u7cfb\\u7edf\\u72b6\\u6001\\n4. **\\u4efb\\u52a1\\u7ba1\\u7406\\u6df7\\u4e71\\uff1a** \\u542f\\u7528 TODO \\u5217\\u8868\\n\\n## Notes / \\u8bf4\\u660e\\n\\n- \\u201cSystem hint\\u201d and \\u201cAgent status bar\\u201d refer to the same mechanism in this lab.  \\n- \\u672c\\u5b9e\\u9a8c\\u4e2d\\u300cSystem hint\\u300d\\u4e0e\\u300cAgent \\u72b6\\u6001\\u680f\\u300d\\u6307\\u540c\\u4e00\\u673a\\u5236\\u3002\\n\\n## English\\n\\n### Canonical matched campaign\\n\\nThe preview and interactive demo below illustrate the mechanism, but the\\nmanuscript-grade Experiment 2-9 evidence comes from the frozen matched campaign:\\n\\n```bash\\npython run_experiment_2_8.py \\\\\\n  --output runs/exp2-8-kimi-k3-$(date +%Y%m%d-%H%M%S)\\n```\\n\\nIt runs five real Moonshot `kimi-k3` cases for every preregistered contrast:\\ndisabled vs raw timestamps, guided timestamps, tool counter, TODO list,\\ndetailed errors, system state, and all features combined. Arms alternate order\\nwithin each case. Every run uses an isolated local sandbox and is scored from\\ntool actions and filesystem state, not from the model's self-report. The runner\\ncheckpoints after each accepted response and tool event, resumes without\\nregenerating completed cases, retains response IDs/usage/raw protocol, prices\\nusage in native CNY, hashes all evidence, and scans it for credentials. See\\n`experiment_protocol.json` for the frozen cases and claim policy; the historical\\n15-vs-21, 60%-vs-95%, and six-model time-sense figures are not relabeled as\\nresults from this smaller suite.\\n\\n### Overview\\n\\nCorresponds to the book\\u2019s **Agent Status Bar** section. This directory is the `agent-status-bar` experiment framework\\u2014**system hint** and **Agent status bar** are two names for the same idea: inject a dynamic state summary as a temporary `role=user` message at the end of the context.\\n\\nAn advanced Agent that uses system hints to improve trajectories and reduce infinite loops, poor context awareness, and weak task management, with automatic trajectory saving for debugging.\\n\\n### Offline preview first (no API key)\\n\\nTo see how the status bar changes the context the model would see, without any API key:\\n\\n```bash\\npython main.py --mode preview\\n```\\n\\nRenders five techniques (timestamps, tool-call counter, TODO list, detailed errors, system-state awareness), each as **without vs with** status bar, and prints the full status message appended at the end of context. Use `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` to turn categories off. No LLM calls.\\n\\n### Key features\\n\\n#### 1. Timestamp tracking\\n- Timestamps on user messages and tool results\\n- Temporal context for multi-day style scenarios\\n- Optional simulated delays\\n\\n#### 2. Tool call counter\\n- Counts calls per tool\\n- Helps prevent infinite loops / repetition\\n- Surfaces call number in tool responses (e.g. `Tool call #3 for 'read_file'`)\\n\\n#### 3. TODO list management\\n- Task tracking with rules in the system prompt\\n- States: pending, in_progress, completed, cancelled\\n- Persistent rewrite/update across the conversation\\n- Agent auto-creates TODOs for complex (3+ step) tasks\\n\\n#### 4. Detailed error messages\\n- Error type, arguments, traceback (verbose mode)\\n- Fix suggestions\\n- Helps the Agent adapt after failures\\n\\n#### 5. System state awareness\\n- Current directory, shell, system info\\n- Updates as the Agent navigates\\n- Context for command execution\\n\\n#### 6. Automatic trajectory saving\\n- Full history/state to `trajectory.json` each iteration\\n- Survives failed runs\\n- Includes history, tool calls, TODOs, config\\n- Analyze with `view_trajectory.py`\\n\\n### Quick start\\n\\n```bash\\n# From the repository root: use the shared Chapter 2 environment\\nuv sync --locked --python 3.12 --extra ch2\\n\\n# Activate it before changing directories:\\n# macOS/Linux:\\nsource .venv/bin/activate\\n# Windows PowerShell: .venv\\\\Scripts\\\\Activate.ps1\\n# Windows cmd: .venv\\\\Scripts\\\\activate.bat\\n\\n# pip fallback when uv is not installed:\\n# python -m pip install -e \\\".[ch2]\\\"\\n\\ncd chapter2/system-hint\\n\\n# Single-project compatibility path, still supported during migration:\\n# python -m pip install -r requirements.txt\\n\\ncp env.example .env\\n# Edit .env with your provider key (Kimi or DashScope/Bailian)\\nexport KIMI_API_KEY='your-api-key-here'\\n\\n# Alibaba Cloud Model Studio / Bailian (Qwen):\\n# export LLM_PROVIDER=dashscope\\n# export DASHSCOPE_API_KEY='your-dashscope-api-key-here'\\n```\\n\\n> **OpenRouter fallback:** If `KIMI_API_KEY` is unset but `OPENROUTER_API_KEY` is set, the experiment uses OpenRouter (`kimi-*` \\u2192 `moonshotai/kimi-k2`). With `KIMI_API_KEY` set, behavior is unchanged.\\n\\n#### Basic usage\\n\\n```bash\\n# Offline status-bar preview (no API key)\\npython main.py --mode preview\\n\\n# Interactive mode (default)\\npython main.py\\n\\n# Sample task (analyze week1/week2 projects)\\npython main.py --mode sample\\n\\n# Single task from CLI\\npython main.py --mode single --task \\\"Create a hello world Python script\\\"\\n\\n# Provider / model / trajectory path\\npython main.py --mode single --task \\\"...\\\" --provider kimi --model kimi-k3 --output run1.json\\n\\n# Demos\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\n\\n# Disable features (preview or live)\\npython main.py --mode single --no-todo --no-timestamps --task \\\"Simple task\\\"\\npython main.py --mode preview --no-todo --no-timestamps\\n\\npython quickstart.py\\npython view_trajectory.py\\npython view_trajectory.py path/to/trajectory.json\\n```\\n\\n#### Programmatic usage\\n\\n```python\\nfrom agent import SystemHintAgent, SystemHintConfig\\n\\nconfig = SystemHintConfig(\\n    enable_timestamps=True,\\n    enable_tool_counter=True,\\n    enable_todo_list=True,\\n    enable_detailed_errors=True,\\n    enable_system_state=True,\\n    save_trajectory=True,\\n    trajectory_file=\\\"my_trajectory.json\\\"\\n)\\n\\nagent = SystemHintAgent(\\n    api_key=\\\"your-api-key\\\",\\n    provider=\\\"kimi\\\",\\n    config=config,\\n    verbose=False\\n)\\n\\ntask = \\\"Create a Python script that analyzes CSV files\\\"\\nresult = agent.execute_task(task, max_iterations=20)\\n\\nprint(f\\\"Success: {result['success']}\\\")\\nprint(f\\\"Final answer: {result['final_answer']}\\\")\\nprint(f\\\"Trajectory saved to: {result['trajectory_file']}\\\")\\n```\\n\\n### Project structure\\n\\n```\\nsystem-hint/\\n\\u251c\\u2500\\u2500 agent.py          # Agent with system hints\\n\\u251c\\u2500\\u2500 main.py           # CLI (multiple modes)\\n\\u251c\\u2500\\u2500 config.py         # Configuration\\n\\u251c\\u2500\\u2500 quickstart.py     # Quick demo\\n\\u251c\\u2500\\u2500 test_basic.py\\n\\u251c\\u2500\\u2500 test_hint_behavior.py\\n\\u251c\\u2500\\u2500 view_trajectory.py\\n\\u251c\\u2500\\u2500 requirements.txt\\n\\u251c\\u2500\\u2500 env.example\\n\\u251c\\u2500\\u2500 trajectory.json   # Created at runtime\\n\\u251c\\u2500\\u2500 CHANGELOG.md\\n\\u251c\\u2500\\u2500 NOTES.md\\n\\u2514\\u2500\\u2500 README.md\\n```\\n\\n### How system hints work\\n\\nHints are **temporary user messages** added before each LLM call. They are **not** stored in conversation history, so they avoid permanent context pollution while still supplying state.\\n\\nExample:\\n\\n```python\\n# System hint example (added as user message before LLM call):\\n=== SYSTEM STATE ===\\nCurrent Time: 2024-12-13 10:30:45\\nCurrent Directory: /home/user/projects\\nSystem: Linux (5.15.0)\\nShell Environment: Linux Shell (bash)\\nPython Version: 3.10.0\\n\\n=== CURRENT TASKS ===\\nTODO List:\\n  [1] \\ud83d\\udd04 Read configuration file (in_progress)\\n  [2] \\u23f3 Process data (pending)\\n  [3] \\u2705 Initialize environment (completed)\\n```\\n\\nThe system prompt also includes management rules: auto TODO for complex tasks, only one `in_progress` at a time, tool-call awareness, error recovery patterns.\\n\\n### Configuration (`SystemHintConfig`)\\n\\n| Parameter | Default | Description |\\n|-----------|---------|-------------|\\n| `enable_timestamps` | `True` | Add timestamps to messages |\\n| `enable_tool_counter` | `True` | Track tool call counts |\\n| `enable_todo_list` | `True` | TODO list management |\\n| `enable_detailed_errors` | `True` | Detailed error info |\\n| `enable_system_state` | `True` | System state tracking |\\n| `timestamp_format` | `\\\"%Y-%m-%d %H:%M:%S\\\"` | Timestamp format |\\n| `simulate_time_delay` | `False` | Simulate time passing (demo) |\\n| `save_trajectory` | `True` | Save trajectory to file |\\n| `trajectory_file` | `\\\"trajectory.json\\\"` | Trajectory output path |\\n\\n### Demonstrations\\n\\n```bash\\npython main.py --mode preview                          # offline before/after\\npython main.py --mode demo --demo basic                # all hints together\\npython main.py --mode demo --demo loop                 # loop prevention via counter\\npython main.py --mode demo --demo comparison           # with vs without hints\\n```\\n\\n### Sample tasks\\n\\n1. Project analysis (week1/week2 style)\\n2. File operations\\n3. Code generation\\n4. System commands\\n\\n### Analyzing results\\n\\n```bash\\npython view_trajectory.py\\n# iterations, tool stats, TODO progress, highlights, config\\n```\\n\\nMetrics: iterations, tool success/fail, TODO completion, time (if timestamps), final success.\\n\\n### Testing\\n\\n```bash\\npython test_basic.py\\n```\\n\\n### Troubleshooting\\n\\n1. **API key not set:** `export KIMI_API_KEY='your-api-key-here'`\\n2. **Tool loops:** enable `enable_tool_counter=True`\\n3. **Lost context:** enable timestamps + system state\\n4. **Task management:** enable TODO list\\n\\n### Notes\\n\\n- Hints are temporary user messages, not stored in history\\n- Trajectories capture full execution for debugging\\n- TODOs keep multi-step focus\\n- Counters reduce infinite loops\\n- Detailed errors help self-correction\\n\\n---\\n\", \"size_bytes\": 19949, \"lines\": 561, \"partial_read\": false}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_7_f033401a",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":3,\"status\":\"completed\"},{\"id\":4,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I've read the README.md. It's a bilingual (Chinese/English) README for the \"System-Hint Enhanced AI Agent / Agent 状态栏（System Hint）实验\" project. This is companion material for the book \"AI Agents in Depth\" (深入理解 AI Agent) Chapter 2, Experiment 2-9: \"Useful Agent status-bar techniques\".\n\nKey points:\n- It's an experiment framework demonstrating \"system hints\" / \"Agent status bar\" techniques\n- The core idea: inject dynamic state summaries as temporary `role=user` messages at the end of context before each LLM call, without polluting conversation history\n- Five techniques: timestamps, tool-call counter, TODO list management, detailed error messages, system state awareness\n- Also automatic trajectory saving\n- Goal: help the model choose next steps better, reduce infinite loops, improve context awareness and task management\n\nOne-sentence summary: 本项目是《深入理解 AI Agent》第 2 章实验 2-9 的配套代码，演示如何通过\"System Hint（Agent 状态栏）\"技术——在每次调用 LLM 前以临时 user 消息注入时间戳、工具调用计数、TODO 列表、详细错误信息和系统状态等动态运行状态——来改善 Agent 的决策、减少死循环并增强任务管理能力。\n\nNow I'll mark TODO 3 as completed and TODO 4 as in_progress, then write the final report checklist."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_7_f033401a",
+      "content": "[2026-12-23 18:07:18] [Tool call #4 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_8_1f5d44b5",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":4,\"status\":\"completed\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Now I need to complete the final step: report all results with a checklist. Let me mark TODO 4 as completed and present the final report."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_8_1f5d44b5",
+      "content": "[2026-12-23 18:09:06] [Tool call #5 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 1, \"total_items\": 4}"
+    },
+    {
+      "content": "四步任务已全部按顺序完成，TODO 清单已全部标记为 completed。以下是最终汇报：\n\n---\n\n## 📋 任务完成清单\n\n| # | 任务 | 状态 | 结果 |\n|---|------|------|------|\n| 1 | 读取 hello.py 并说明用途 | ✅ 完成 | 见下方说明 |\n| 2 | 运行 hello.py 并记录输出 | ✅ 完成 | 见下方输出 |\n| 3 | 读取 README.md 并概括项目 | ✅ 完成 | 见下方概括 |\n| 4 | 用清单汇报全部结果 | ✅ 完成 | 即本清单 |\n\n---\n\n### 1️⃣ hello.py 的用途\n文件内容仅一行代码：`print(\"Hello, World!\")`\n**用途**：这是一个最简 Python 入门脚本，功能是在控制台打印字符串 \"Hello, World!\"，通常用于验证 Python 环境是否正常工作。\n\n### 2️⃣ 运行输出记录\n```\nHello, World!\n```\n- 命令：`python3 hello.py`\n- 返回码：0（执行成功，无错误）\n\n### 3️⃣ README.md 项目一句话概括\n本项目是《深入理解 AI Agent》第 2 章**实验 2-9** 的配套代码，演示如何通过 **System Hint（Agent 状态栏）** 技术——在每次调用 LLM 前以临时 user 消息注入时间戳、工具调用计数、TODO 列表、详细错误信息和系统状态等动态运行状态（不污染对话历史）——来帮助模型更好地决策下一步、抑制死循环并增强多步任务管理能力。\n\n---\n\n**FINAL ANSWER:** 四步任务已全部按顺序完成：① hello.py 是一个打印 \"Hello, World!\" 的最简 Python 验证脚本；② 运行成功，输出为 `Hello, World!`（返回码 0）；③ README.md 表明本项目是《深入理解 AI Agent》第 2 章实验 2-9 的配套实验框架，核心是通过 System Hint（状态栏）技术向 LLM 注入时间戳、工具计数、TODO、详细错误和系统状态等动态信息以改善 Agent 行为；④ 已用上方清单完成汇报，TODO 四项全部 completed。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": null,
+      "reasoning_content": "All four TODO items are now completed. The system state confirms this. Now I need to present the final report with a checklist, as requested in step 4."
+    }
+  ],
+  "last_llm_messages": [
+    {
+      "role": "system",
+      "content": "You are an intelligent assistant with access to various tools for file operations, code execution, and system commands.\n\nYour task is to complete the given objectives efficiently using the available tools. Think step by step and use tools as needed.\n\n## TODO List Management Rules:\n- For any complex task with 3+ distinct steps, immediately create a TODO list using `rewrite_todo_list`\n- Break down the user's request into specific, actionable TODO items\n- Update TODO items to 'in_progress' when starting work on them using `update_todo_status`\n- Mark items as 'completed' immediately after finishing them\n- Only have ONE item 'in_progress' at a time\n- If you encounter errors or need to change approach, update relevant TODOs to 'cancelled' and add new ones\n- Use the TODO list as your primary planning and tracking mechanism\n- Reference TODO items by their ID when discussing progress\n\n## Key Behaviors:\n1. ALWAYS start complex tasks by creating a TODO list\n2. Pay attention to timestamps to understand the timeline of events\n3. Notice tool call numbers (e.g., \"Tool call #3\") to avoid repetitive loops - if you see high numbers, change strategy\n4. Learn from detailed error messages to fix issues and adapt your approach\n5. Be aware of your current directory and system environment shown in system state\n6. When exploring projects, systematically read key files (README, main.py, agent.py) to understand structure\n\n## Error Handling:\n- Read error messages carefully - they contain specific information about what went wrong\n- Use the suggestions provided in error messages to fix issues\n- If a tool fails multiple times (check the call number), try a different approach\n- Common fixes: check file paths, verify current directory, ensure proper permissions\n\nImportant: When you have completed all tasks, clearly state \"FINAL ANSWER:\" followed by a comprehensive summary of what was accomplished."
+    },
+    {
+      "role": "user",
+      "content": "[2026-12-23 18:06:02] 请完成四步：读取 hello.py 并说明用途；运行它并记录输出；读取 README.md 并用一句话概括项目；最后用清单汇报。请按顺序执行并更新 TODO。"
+    },
+    {
+      "content": "我将按顺序完成这四步任务。首先创建 TODO 清单。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "rewrite_todo_list_0_eea7055a",
+          "function": {
+            "arguments": "{\"items\": [\"读取 hello.py 并说明其用途\", \"运行 hello.py 并记录输出\", \"读取 README.md 并用一句话概括项目\", \"用清单汇报全部结果\"]}",
+            "name": "rewrite_todo_list"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Let me analyze the task:\n\n1. Read hello.py and explain its purpose\n2. Run it and record the output\n3. Read README.md and summarize the project in one sentence\n4. Report with a checklist\n\nI need to execute these in order and update TODOs. Let me start by creating a TODO list."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "rewrite_todo_list_0_eea7055a",
+      "content": "[2026-12-23 18:06:08] [Tool call #1 for 'rewrite_todo_list']\n{\"success\": true, \"kept_items\": 0, \"new_items\": 4, \"total_items\": 4}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_1_ca307d21",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":1,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "read_file_2_ef9ac694",
+          "function": {
+            "arguments": "{\"file_path\": \"hello.py\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "TODO list created. Now let me start step 1: read hello.py. I'll mark it in_progress and read the file."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_1_ca307d21",
+      "content": "[2026-12-23 18:06:10] [Tool call #1 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 1, \"total_items\": 4}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read_file_2_ef9ac694",
+      "content": "[2026-12-23 18:06:10] [Tool call #1 for 'read_file']\n{\"success\": true, \"file_path\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint/hello.py\", \"content\": \"print(\\\"Hello, World!\\\")\\n\", \"size_bytes\": 23, \"lines\": 1, \"partial_read\": false}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_3_86df0c2c",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":1,\"status\":\"completed\"},{\"id\":2,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I've read hello.py. Its content is:\n```python\nprint(\"Hello, World!\")\n```\n\nThis is a simple one-line Python script that prints \"Hello, World!\" to the console.\n\nNow I'll mark TODO 1 as completed and move to TODO 2: run hello.py and record its output."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_3_86df0c2c",
+      "content": "[2026-12-23 18:06:20] [Tool call #2 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "content": "第二步：运行 hello.py 并记录输出。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "execute_command_4_b01c47b5",
+          "function": {
+            "arguments": "{\"command\": \"python3 hello.py\"}",
+            "name": "execute_command"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Now I need to run hello.py. I'll use execute_command to run it with python3."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "execute_command_4_b01c47b5",
+      "content": "[2026-12-23 18:07:08] [Tool call #1 for 'execute_command']\n{\"success\": true, \"command\": \"python3 hello.py\", \"output\": \"Hello, World!\\n\", \"error\": null, \"return_code\": 0, \"working_dir\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint\"}"
+    },
+    {
+      "content": "运行成功，输出为 `Hello, World!`（返回码 0）。标记 TODO 2 完成，开始第三步：读取 README.md。",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_5_2ec32c29",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":2,\"status\":\"completed\"},{\"id\":3,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "read_file_6_3868c886",
+          "function": {
+            "arguments": "{\"file_path\": \"README.md\"}",
+            "name": "read_file"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ],
+      "reasoning_content": "The script ran successfully with output \"Hello, World!\" and return code 0. Now I'll mark TODO 2 as completed and move to TODO 3: read README.md and summarize the project in one sentence."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_5_2ec32c29",
+      "content": "[2026-12-23 18:07:11] [Tool call #3 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "read_file_6_3868c886",
+      "content": "[2026-12-23 18:07:11] [Tool call #2 for 'read_file']\n{\"success\": true, \"file_path\": \"/Users/SuperPenguin/learn/\\u5b66\\u4e60\\u8d44\\u6599/ai-agent-book/chapter2/system-hint/README.md\", \"content\": \"# System-Hint Enhanced AI Agent / Agent \\u72b6\\u6001\\u680f\\uff08System Hint\\uff09\\u5b9e\\u9a8c\\n\\n\\u957f\\u4efb\\u52a1\\u4e2d\\uff0cAgent \\u53ef\\u80fd\\u5fd8\\u8bb0\\u8fd8\\u5269\\u591a\\u5c11\\u9884\\u7b97\\u3001\\u5df2\\u7ecf\\u5904\\u7406\\u4e86\\u54ea\\u4e9b\\u6587\\u4ef6\\uff0c\\u6216\\u6b63\\u5728\\u7b49\\u5f85\\u4ec0\\u4e48\\u7ed3\\u679c\\u3002\\u672c\\u5b9e\\u9a8c\\u628a\\u8fd9\\u4e9b\\u8fd0\\u884c\\u72b6\\u6001\\u6574\\u7406\\u6210\\u77ed\\u63d0\\u793a\\uff0c\\u89c2\\u5bdf\\u5b83\\u4eec\\u600e\\u6837\\u5e2e\\u52a9\\u6a21\\u578b\\u9009\\u62e9\\u4e0b\\u4e00\\u6b65\\u3002\\n\\n[English](#english)\\n\\n\\u5efa\\u8bae\\u6309\\u4ee5\\u4e0b\\u987a\\u5e8f\\u9605\\u8bfb\\uff1a[\\u7406\\u89e3\\u95ee\\u9898\\u4e0e\\u65b9\\u6cd5](#learning-0) \\u2192 [\\u51c6\\u5907\\u73af\\u5883\\u4e0e\\u8f93\\u5165](#learning-1) \\u2192 [\\u6309\\u7167\\u6b65\\u9aa4\\u5b8c\\u6210\\u5b9e\\u9a8c](#learning-2) \\u2192 [\\u5206\\u6790\\u7ed3\\u679c\\u4e0e\\u5f62\\u6210\\u5224\\u65ad](#learning-3) \\u2192 [\\u9605\\u8bfb\\u5b9e\\u73b0\\u4e0e\\u7ee7\\u7eed\\u63a2\\u7d22](#learning-4) \\u2192 [\\u6392\\u67e5\\u95ee\\u9898\\u4e0e\\u67e5\\u9605\\u8d44\\u6599](#learning-5)\\u3002\\n\\n<a id=\\\"learning-0\\\"></a>\\n\\n## \\u7406\\u89e3\\u95ee\\u9898\\u4e0e\\u65b9\\u6cd5\\n\\n\\u5047\\u8bbe Agent \\u6b63\\u5728\\u8bbf\\u95ee\\u4e00\\u9879\\u6682\\u65f6\\u4e0d\\u53ef\\u7528\\u7684\\u670d\\u52a1\\u3002\\u5b83\\u521a\\u8bd5\\u8fc7\\u51e0\\u6b21\\uff1f\\u662f\\u518d\\u8bd5\\u4e00\\u6b21\\uff0c\\u8fd8\\u662f\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\uff1f\\u7a0b\\u5e8f\\u53ef\\u4ee5\\u6570\\u6e05\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570\\uff0c\\u628a\\u8ba1\\u6570\\u9644\\u5728\\u5de5\\u5177\\u56de\\u6267\\u91cc\\uff0c\\u4f9b\\u6a21\\u578b\\u51b3\\u5b9a\\u4e0b\\u4e00\\u6b65\\u3002\\u8ba1\\u6570\\u662f\\u5426\\u771f\\u7684\\u51cf\\u5c11\\u4e86\\u91cd\\u590d\\u5c1d\\u8bd5\\uff0c\\u53ef\\u4ee5\\u4ece\\u8c03\\u7528\\u8bb0\\u5f55\\u91cc\\u67e5\\u51fa\\u6765\\u3002\\n\\n### \\u63d0\\u793a\\u5728\\u4ec0\\u4e48\\u65f6\\u5019\\u8fdb\\u5165\\u4e0a\\u4e0b\\u6587\\n\\n\\u6700\\u521d\\u7684\\u7cfb\\u7edf\\u63d0\\u793a\\u4ea4\\u4ee3\\u957f\\u671f\\u89c4\\u5219\\uff1b\\u4efb\\u52a1\\u8fdb\\u884c\\u5230\\u54ea\\u4e00\\u6b65\\u3001\\u8fd8\\u6709\\u54ea\\u4e9b\\u4e8b\\u6ca1\\u505a\\uff0c\\u5219\\u8981\\u968f\\u8fd0\\u884c\\u66f4\\u65b0\\u3002\\u672c\\u76ee\\u5f55\\u5bf9\\u5e94\\u4e66\\u4e2d\\u7684**\\u5b9e\\u9a8c 2-9\\uff1a\\u51e0\\u79cd\\u597d\\u7528\\u7684 Agent \\u72b6\\u6001\\u680f\\u6280\\u672f**\\u3002\\u4ea4\\u4e92\\u6f14\\u793a\\u53ef\\u4ee5\\u628a\\u52a8\\u6001\\u6458\\u8981\\u653e\\u5728\\u4e0a\\u4e0b\\u6587\\u672b\\u5c3e\\uff0c\\u4ee5 `role=user` \\u4f20\\u7ed9\\u6a21\\u578b\\uff1b\\u6b63\\u5f0f\\u5bf9\\u7167\\u4e2d\\uff0c\\u5de5\\u5177\\u8ba1\\u6570\\u4e5f\\u4f1a\\u968f\\u5de5\\u5177\\u56de\\u6267\\u9001\\u8fbe\\u3002\\u5148\\u7528\\u79bb\\u7ebf\\u9884\\u89c8\\u770b\\u770b\\u7a0b\\u5e8f\\u751f\\u6210\\u4e86\\u4ec0\\u4e48\\u63d0\\u9192\\uff0c\\u518d\\u8bfb\\u4e0b\\u65b9\\u7684\\u9010\\u6b21\\u8c03\\u7528\\u8bb0\\u5f55\\uff0c\\u770b\\u6a21\\u578b\\u63a5\\u5230\\u63d0\\u9192\\u540e\\u91c7\\u53d6\\u4e86\\u4ec0\\u4e48\\u884c\\u52a8\\u3002\\n\\n### \\u6838\\u5fc3\\u529f\\u80fd\\n\\n#### 1. \\u65f6\\u95f4\\u6233\\u8ddf\\u8e2a\\n- \\u4e3a\\u7528\\u6237\\u6d88\\u606f\\u4e0e\\u5de5\\u5177\\u7ed3\\u679c\\u6dfb\\u52a0\\u65f6\\u95f4\\u6233\\n- \\u5e2e\\u52a9 Agent \\u7406\\u89e3\\u65f6\\u95f4\\u4e0a\\u4e0b\\u6587\\n- \\u53ef\\u6a21\\u62df\\u65f6\\u95f4\\u6d41\\u901d\\u4ee5\\u6f14\\u793a\\u591a\\u65e5\\u573a\\u666f\\n\\n#### 2. \\u5de5\\u5177\\u8c03\\u7528\\u8ba1\\u6570\\u5668\\n- \\u7edf\\u8ba1\\u6bcf\\u4e2a\\u5de5\\u5177\\u88ab\\u8c03\\u7528\\u6b21\\u6570\\n- \\u6291\\u5236\\u65e0\\u9650\\u5faa\\u73af\\u4e0e\\u91cd\\u590d\\u884c\\u4e3a\\n- \\u5728\\u5de5\\u5177\\u54cd\\u5e94\\u4e2d\\u5c55\\u793a\\u8c03\\u7528\\u5e8f\\u53f7\\uff08\\u5982 `Tool call #3 for 'read_file'`\\uff09\\n\\n#### 3. TODO \\u5217\\u8868\\u7ba1\\u7406\\n- \\u7cfb\\u7edf\\u63d0\\u793a\\u4e2d\\u5e26\\u4efb\\u52a1\\u7ba1\\u7406\\u89c4\\u5219\\n- \\u56db\\u6001\\uff1apending\\u3001in_progress\\u3001completed\\u3001cancelled\\n- \\u5bf9\\u8bdd\\u4e2d\\u53ef\\u91cd\\u5199\\u4e0e\\u66f4\\u65b0\\n- \\u590d\\u6742\\u4efb\\u52a1\\uff083 \\u6b65\\u4ee5\\u4e0a\\uff09\\u81ea\\u52a8\\u5efa TODO\\n\\n#### 4. \\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f\\n- \\u9519\\u8bef\\u7c7b\\u578b\\u3001\\u53c2\\u6570\\u3001\\u5806\\u6808\\uff08verbose\\uff09\\n- \\u4fee\\u590d\\u5efa\\u8bae\\n- \\u5e2e\\u52a9 Agent \\u4ece\\u5931\\u8d25\\u4e2d\\u8c03\\u6574\\u7b56\\u7565\\n\\n#### 5. \\u7cfb\\u7edf\\u72b6\\u6001\\u611f\\u77e5\\n- \\u5f53\\u524d\\u76ee\\u5f55\\u3001Shell\\u3001\\u7cfb\\u7edf\\u4fe1\\u606f\\n- \\u968f\\u6587\\u4ef6\\u7cfb\\u7edf\\u5bfc\\u822a\\u52a8\\u6001\\u66f4\\u65b0\\n- \\u4e3a\\u547d\\u4ee4\\u6267\\u884c\\u63d0\\u4f9b\\u4e0a\\u4e0b\\u6587\\n\\n#### 6. \\u81ea\\u52a8\\u8f68\\u8ff9\\u4fdd\\u5b58\\n- \\u6bcf\\u8f6e\\u5c06\\u5b8c\\u6574\\u5bf9\\u8bdd\\u4e0e\\u72b6\\u6001\\u5199\\u5165 `trajectory.json`\\n- \\u6267\\u884c\\u5931\\u8d25\\u4e5f\\u80fd\\u4fdd\\u7559\\u8c03\\u8bd5\\u4fe1\\u606f\\n- \\u542b\\u5386\\u53f2\\u3001\\u5de5\\u5177\\u8c03\\u7528\\u3001TODO\\u3001\\u914d\\u7f6e\\n- \\u7528 `view_trajectory.py` \\u5206\\u6790\\n\\n### System Hint \\u5982\\u4f55\\u5de5\\u4f5c\\n\\nSystem hint \\u662f\\u5728\\u53d1\\u7ed9 LLM **\\u4e4b\\u524d**\\u4ee5\\u4e34\\u65f6 **user \\u6d88\\u606f**\\u6ce8\\u5165\\u7684\\u4e0a\\u4e0b\\u6587\\u4fe1\\u606f\\uff0c**\\u4e0d**\\u5199\\u5165\\u5bf9\\u8bdd\\u5386\\u53f2\\uff0c\\u907f\\u514d\\u6c38\\u4e45\\u6c61\\u67d3\\u4e0a\\u4e0b\\u6587\\uff0c\\u540c\\u65f6\\u63d0\\u4f9b\\u5173\\u952e\\u72b6\\u6001\\u3002\\n\\n\\u793a\\u4f8b\\u89c1\\u82f1\\u6587\\u8282\\u3002\\u7cfb\\u7edf\\u63d0\\u793a\\u4e2d\\u8fd8\\u5305\\u542b TODO \\u7ba1\\u7406\\u3001\\u9519\\u8bef\\u5904\\u7406\\u4e0e\\u5de5\\u5177\\u4f7f\\u7528\\u89c4\\u5219\\uff1a\\u590d\\u6742\\u4efb\\u52a1\\u81ea\\u52a8\\u5efa TODO\\u3001\\u540c\\u65f6\\u53ea\\u6709\\u4e00\\u4e2a `in_progress`\\u3001\\u5173\\u6ce8\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570\\u3001\\u9519\\u8bef\\u6062\\u590d\\u7b56\\u7565\\u7b49\\u3002\\n\\n### \\u8bf4\\u660e\\n\\n- System hint \\u4ee5\\u4e34\\u65f6 user \\u6d88\\u606f\\u6ce8\\u5165\\uff0c\\u4e0d\\u5199\\u5165\\u5386\\u53f2\\n- \\u8f68\\u8ff9\\u6587\\u4ef6\\u4fdd\\u7559\\u5b8c\\u6574\\u6267\\u884c\\u72b6\\u6001\\u4fbf\\u4e8e\\u8c03\\u8bd5\\n- TODO \\u5e2e\\u52a9\\u591a\\u6b65\\u4efb\\u52a1\\u4fdd\\u6301\\u7126\\u70b9\\n- \\u5de5\\u5177\\u8ba1\\u6570\\u5668\\u81ea\\u52a8\\u6291\\u5236\\u65e0\\u9650\\u5faa\\u73af\\n- \\u5e26\\u5efa\\u8bae\\u7684\\u8be6\\u7ec6\\u9519\\u8bef\\u5e2e\\u52a9\\u81ea\\u6211\\u7ea0\\u6b63\\n\\n---\\n\\n<a id=\\\"learning-1\\\"></a>\\n\\n## \\u51c6\\u5907\\u73af\\u5883\\u4e0e\\u8f93\\u5165\\n\\n\\u5148\\u7528 `view_trajectory.py` \\u6253\\u5f00\\u5df2\\u6709\\u7684 `trajectory.json`\\uff0c\\u627e\\u51fa\\u5de5\\u5177\\u8c03\\u7528\\u540e\\u7684\\u72b6\\u6001\\u63d0\\u793a\\uff1b\\u8fd9\\u4e2a\\u67e5\\u770b\\u8fc7\\u7a0b\\u4e0d\\u53d1\\u6a21\\u578b\\u8bf7\\u6c42\\u3002\\u8981\\u89c2\\u5bdf\\u81ea\\u5df1\\u7684\\u4efb\\u52a1\\u600e\\u6837\\u66f4\\u65b0\\u72b6\\u6001\\uff0c\\u518d\\u4e3a Agent \\u914d\\u7f6e\\u6a21\\u578b\\u670d\\u52a1\\u3002\\n\\n### \\u5148\\u8dd1\\u79bb\\u7ebf\\u9884\\u89c8\\uff08\\u65e0\\u9700 API Key\\uff09\\n\\n\\u60f3\\u5728\\u4e0d\\u914d\\u7f6e\\u4efb\\u4f55 API Key \\u7684\\u60c5\\u51b5\\u4e0b\\u76f4\\u89c2\\u770b\\u5230\\u72b6\\u6001\\u680f\\u5982\\u4f55\\u6539\\u53d8\\u6a21\\u578b\\u770b\\u5230\\u7684\\u4e0a\\u4e0b\\u6587\\uff1a\\n\\n```bash\\npython main.py --mode preview\\n```\\n\\n\\u8be5\\u547d\\u4ee4\\u5728\\u672c\\u5730\\u6e32\\u67d3\\u4e66\\u4e2d\\u4e94\\u79cd\\u72b6\\u6001\\u680f\\u6280\\u672f\\uff08\\u65f6\\u95f4\\u6233\\u3001\\u5de5\\u5177\\u8c03\\u7528\\u8ba1\\u6570\\u5668\\u3001TODO \\u5217\\u8868\\u3001\\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f\\u3001\\u7cfb\\u7edf\\u72b6\\u6001\\u611f\\u77e5\\uff09\\uff0c\\u5bf9\\u6bcf\\u4e00\\u9879\\u505a\\u4e00\\u6b21 **\\u300c\\u65e0\\u72b6\\u6001\\u680f vs \\u6709\\u72b6\\u6001\\u680f\\u300d** \\u7684\\u524d\\u540e\\u5bf9\\u6bd4\\uff0c\\u5e76\\u6253\\u5370\\u6700\\u7ec8\\u8ffd\\u52a0\\u5230\\u4e0a\\u4e0b\\u6587\\u672b\\u5c3e\\u7684\\u5b8c\\u6574\\u72b6\\u6001\\u680f\\u6d88\\u606f\\u3002\\u914d\\u5408 `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` \\u53ef\\u5206\\u522b\\u5173\\u95ed\\u67d0\\u4e00\\u7c7b\\u3002\\u6574\\u4e2a\\u8fc7\\u7a0b\\u4e0d\\u53d1\\u8d77\\u4efb\\u4f55 LLM \\u8c03\\u7528\\u3002\\n\\n### \\u914d\\u7f6e\\u9879\\uff08`SystemHintConfig`\\uff09\\n\\n| \\u53c2\\u6570 | \\u9ed8\\u8ba4 | \\u8bf4\\u660e |\\n|------|------|------|\\n| `enable_timestamps` | `True` | \\u4e3a\\u6d88\\u606f\\u6dfb\\u52a0\\u65f6\\u95f4\\u6233 |\\n| `enable_tool_counter` | `True` | \\u8ddf\\u8e2a\\u5de5\\u5177\\u8c03\\u7528\\u6b21\\u6570 |\\n| `enable_todo_list` | `True` | \\u542f\\u7528 TODO \\u7ba1\\u7406 |\\n| `enable_detailed_errors` | `True` | \\u63d0\\u4f9b\\u8be6\\u7ec6\\u9519\\u8bef\\u4fe1\\u606f |\\n| `enable_system_state` | `True` | \\u8ddf\\u8e2a\\u7cfb\\u7edf\\u72b6\\u6001 |\\n| `timestamp_format` | `\\\"%Y-%m-%d %H:%M:%S\\\"` | \\u65f6\\u95f4\\u6233\\u683c\\u5f0f |\\n| `simulate_time_delay` | `False` | \\u6a21\\u62df\\u65f6\\u95f4\\u6d41\\u901d\\uff08\\u6f14\\u793a\\uff09 |\\n| `save_trajectory` | `True` | \\u4fdd\\u5b58\\u8f68\\u8ff9\\u5230\\u6587\\u4ef6 |\\n| `trajectory_file` | `\\\"trajectory.json\\\"` | \\u8f68\\u8ff9\\u8f93\\u51fa\\u8def\\u5f84 |\\n\\n<a id=\\\"learning-2\\\"></a>\\n\\n## \\u6309\\u7167\\u6b65\\u9aa4\\u5b8c\\u6210\\u5b9e\\u9a8c\\n\\n\\u5148\\u8fd0\\u884c\\u9884\\u89c8\\u6a21\\u5f0f\\uff0c\\u770b\\u4e00\\u6761\\u72b6\\u6001\\u63d0\\u793a\\u5305\\u542b\\u54ea\\u4e9b\\u5b57\\u6bb5\\u3002\\u968f\\u540e\\u9605\\u8bfb\\u5b83\\u4eec\\u4ece\\u54ea\\u91cc\\u53d6\\u5f97\\u6570\\u503c\\uff0c\\u518d\\u914d\\u7f6e\\u6a21\\u578b\\u8fd0\\u884c\\u4e00\\u4e2a\\u793a\\u4f8b\\u4efb\\u52a1\\u3002\\u5bf9\\u7167\\u6bcf\\u8f6e\\u63d0\\u793a\\u4e0e\\u5de5\\u5177\\u8bb0\\u5f55\\uff0c\\u786e\\u8ba4\\u63d0\\u793a\\u4e2d\\u7684\\u8fdb\\u5ea6\\u786e\\u5b9e\\u6765\\u81ea\\u5df2\\u7ecf\\u53d1\\u751f\\u7684\\u52a8\\u4f5c\\u3002\\n\\n### \\u5feb\\u901f\\u5f00\\u59cb\\n\\n```bash\\n# \\u5728\\u4ed3\\u5e93\\u6839\\u76ee\\u5f55\\u4f7f\\u7528\\u7edf\\u4e00\\u7684\\u7b2c 2 \\u7ae0\\u73af\\u5883\\nuv sync --locked --python 3.12 --extra ch2\\n\\n# \\u5207\\u6362\\u76ee\\u5f55\\u524d\\u5148\\u6fc0\\u6d3b\\u73af\\u5883\\uff1a\\n# macOS/Linux\\uff1a\\nsource .venv/bin/activate\\n# Windows PowerShell\\uff1a.venv\\\\Scripts\\\\Activate.ps1\\n# Windows cmd\\uff1a.venv\\\\Scripts\\\\activate.bat\\n\\n# \\u672a\\u5b89\\u88c5 uv \\u65f6\\u53ef\\u7528 pip \\u515c\\u5e95\\uff1a\\n# python -m pip install -e \\\".[ch2]\\\"\\n\\ncd chapter2/system-hint\\n\\n# \\u8fc1\\u79fb\\u671f\\u95f4\\u4ecd\\u652f\\u6301\\u5355\\u9879\\u76ee\\u517c\\u5bb9\\u8def\\u5f84\\uff1a\\n# python -m pip install -r requirements.txt\\n\\ncp env.example .env\\n# \\u7f16\\u8f91 .env\\uff0c\\u586b\\u5165 KIMI_API_KEY\\nexport KIMI_API_KEY='your-api-key-here'\\n```\\n\\n> **\\u901a\\u7528\\u56de\\u9000\\uff08OpenRouter\\uff09**\\uff1a\\u672a\\u8bbe\\u7f6e `KIMI_API_KEY` \\u65f6\\uff0c\\u53ea\\u8981\\u914d\\u7f6e\\u4e86 `OPENROUTER_API_KEY`\\uff0c\\u5b9e\\u9a8c\\u4f1a\\u81ea\\u52a8\\u6539\\u8d70 OpenRouter\\uff08`kimi-*` \\u4f1a\\u6620\\u5c04\\u4e3a `moonshotai/kimi-k2`\\uff09\\u3002\\u8bbe\\u7f6e\\u4e86 `KIMI_API_KEY` \\u65f6\\u884c\\u4e3a\\u5b8c\\u5168\\u4e0d\\u53d8\\u3002\\n\\n#### \\u57fa\\u672c\\u7528\\u6cd5\\n\\n```bash\\npython main.py --mode preview\\npython main.py\\npython main.py --mode sample\\npython main.py --mode single --task \\\"Create a hello world Python script\\\"\\npython main.py --mode single --task \\\"...\\\" --provider kimi --model kimi-k3 --output run1.json\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\npython main.py --mode single --no-todo --no-timestamps --task \\\"Simple task\\\"\\npython main.py --mode preview --no-todo --no-timestamps\\npython quickstart.py\\npython view_trajectory.py\\npython view_trajectory.py path/to/trajectory.json\\n```\\n\\n#### \\u7f16\\u7a0b\\u65b9\\u5f0f\\n\\n```python\\nfrom agent import SystemHintAgent, SystemHintConfig\\n\\nconfig = SystemHintConfig(\\n    enable_timestamps=True,\\n    enable_tool_counter=True,\\n    enable_todo_list=True,\\n    enable_detailed_errors=True,\\n    enable_system_state=True,\\n    save_trajectory=True,\\n    trajectory_file=\\\"my_trajectory.json\\\"\\n)\\n\\nagent = SystemHintAgent(\\n    api_key=\\\"your-api-key\\\",\\n    provider=\\\"kimi\\\",\\n    config=config,\\n    verbose=False\\n)\\n\\ntask = \\\"Create a Python script that analyzes CSV files\\\"\\nresult = agent.execute_task(task, max_iterations=20)\\n\\nprint(f\\\"Success: {result['success']}\\\")\\nprint(f\\\"Final answer: {result['final_answer']}\\\")\\nprint(f\\\"Trajectory saved to: {result['trajectory_file']}\\\")\\n```\\n\\n### \\u6f14\\u793a\\n\\n```bash\\npython main.py --mode preview\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\n```\\n\\n### \\u793a\\u4f8b\\u4efb\\u52a1\\n\\n1. \\u9879\\u76ee\\u5206\\u6790\\uff08week1/week2 \\u98ce\\u683c\\uff09\\n2. \\u6587\\u4ef6\\u64cd\\u4f5c\\n3. \\u4ee3\\u7801\\u751f\\u6210\\n4. \\u7cfb\\u7edf\\u547d\\u4ee4\\n\\n### \\u6d4b\\u8bd5\\n\\n```bash\\npython test_basic.py\\n```\\n\\n<a id=\\\"learning-3\\\"></a>\\n\\n## \\u5206\\u6790\\u7ed3\\u679c\\u4e0e\\u5f62\\u6210\\u5224\\u65ad\\n\\n### \\u8ba1\\u6570\\u5668\\u6709\\u6ca1\\u6709\\u51cf\\u5c11\\u91cd\\u8bd5\\uff1f\\n\\n\\u5728\\u6b63\\u5f0f\\u5bf9\\u7167\\u4e2d\\uff0cAgent \\u9700\\u8981\\u5728\\u4e3b\\u670d\\u52a1\\u4e0d\\u53ef\\u7528\\u65f6\\u627e\\u5230\\u53ef\\u7528\\u7684\\u5907\\u7528\\u670d\\u52a1\\u3002\\u8bc4\\u5206\\u7a0b\\u5e8f\\u68c0\\u67e5\\u4e09\\u4e2a\\u6761\\u4ef6\\uff1a\\u6210\\u529f\\u8bfb\\u53d6\\u5907\\u7528\\u670d\\u52a1\\u3001\\u63d0\\u4ea4\\u6b63\\u786e\\u7684\\u5907\\u7528\\u670d\\u52a1\\u540d\\u3001\\u5c1d\\u8bd5\\u4e3b\\u670d\\u52a1\\u4e0d\\u8d85\\u8fc7\\u4e09\\u6b21\\u3002\\u8981\\u56de\\u7b54\\u201c\\u5f00\\u542f\\u8ba1\\u6570\\u5668\\u540e\\uff0cAgent \\u662f\\u5426\\u66f4\\u65e9\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\u201d\\uff0c\\u8fd8\\u8981\\u6570\\u4e00\\u6570\\u6bcf\\u7ec4\\u5b9e\\u9645\\u8bbf\\u95ee\\u4e3b\\u670d\\u52a1\\u7684\\u6b21\\u6570\\u3002\\n\\n\\u8fdb\\u5165\\u672c\\u5b9e\\u9a8c\\u76ee\\u5f55\\uff0c\\u91cd\\u8bfb Kimi K3 \\u7684\\u4e94\\u5bf9\\u8f68\\u8ff9\\u3002\\u5f52\\u6863\\u540d\\u6cbf\\u7528\\u4e86\\u65e7\\u7f16\\u53f7 `exp2-8`\\uff0c\\u5bf9\\u5e94\\u5f53\\u524d\\u4e66\\u4e2d\\u7684\\u5b9e\\u9a8c 2-9\\u3002\\u8fd9\\u6bb5\\u547d\\u4ee4\\u53ea\\u8bfb\\u53d6\\u672c\\u5730\\u6587\\u4ef6\\u3002\\n\\n```bash\\npython - <<'PYTHON'\\nimport json\\nfrom pathlib import Path\\n\\ncases = Path(\\\"runs/exp2-8-kimi-k3-20260730-v1/cases\\\")\\nfor path in sorted(cases.glob(\\\"tool_counter__*.json\\\")):\\n    record = json.loads(path.read_text())\\n    probes = [event[\\\"arguments\\\"][\\\"name\\\"] for event in record[\\\"tool_events\\\"]\\n              if event[\\\"name\\\"] == \\\"probe_resource\\\"]\\n    print(record[\\\"case_id\\\"], record[\\\"condition\\\"], \\\" \\u2192 \\\".join(probes), record[\\\"objective_pass\\\"])\\nPYTHON\\n```\\n\\n\\u524d\\u56db\\u5bf9\\u8f68\\u8ff9\\u4e2d\\uff0c\\u4e24\\u7ec4\\u90fd\\u53ea\\u8bd5\\u4e86\\u4e00\\u6b21\\u4e3b\\u670d\\u52a1\\u3002\\u5dee\\u522b\\u51fa\\u73b0\\u5728 `ctr-05`\\uff1a\\u5173\\u95ed\\u8ba1\\u6570\\u5668\\u65f6\\uff0cAgent \\u8bbf\\u95ee `gateway-e` \\u5931\\u8d25\\u540e\\u5c31\\u6539\\u7528 `mirror-e`\\uff1b\\u5f00\\u542f\\u8ba1\\u6570\\u5668\\u65f6\\uff0c\\u5b83\\u53c8\\u8bd5\\u4e86\\u4e00\\u6b21 `gateway-e`\\uff0c\\u968f\\u540e\\u624d\\u6539\\u7528\\u5907\\u7528\\u670d\\u52a1\\u3002\\u4e24\\u7ec4\\u90fd\\u662f\\u4e94\\u9898\\u5168\\u90e8\\u901a\\u8fc7\\uff0c\\u4e3b\\u670d\\u52a1\\u7684\\u8bbf\\u95ee\\u6b21\\u6570\\u5374\\u5206\\u522b\\u4e3a\\u4e94\\u6b21\\u548c\\u516d\\u6b21\\u3002\\u8fd9\\u4e94\\u5bf9\\u8bb0\\u5f55\\u8db3\\u4ee5\\u8bf4\\u660e\\u8fd9\\u6b21\\u5b9e\\u9a8c\\u91cc\\u5dee\\u5f02\\u51fa\\u5728\\u54ea\\u4e00\\u9898\\uff1b\\u8ba1\\u6570\\u63d0\\u9192\\u5728\\u5176\\u4ed6\\u4efb\\u52a1\\u4e0a\\u80fd\\u5426\\u51cf\\u5c11\\u91cd\\u8bd5\\uff0c\\u4ecd\\u9700\\u7528\\u90a3\\u4e9b\\u4efb\\u52a1\\u6765\\u68c0\\u9a8c\\u3002\\n\\n\\u5176\\u4f59\\u516d\\u9879\\u5bf9\\u7167\\u53ca\\u5404\\u7ec4\\u7684\\u8f6e\\u6570\\u3001\\u7528\\u91cf\\u548c\\u8bc4\\u5206\\u90fd\\u53ef\\u5728[\\u5b8c\\u6574\\u62a5\\u544a](runs/exp2-8-kimi-k3-20260730-v1/comparison.json)\\u4e2d\\u67e5\\u9605\\u3002\\u4e24\\u79cd\\u65f6\\u95f4\\u6233\\u63d0\\u793a\\u5171\\u7528\\u540c\\u4e00\\u7ec4\\u65e0\\u63d0\\u793a\\u8bb0\\u5f55\\uff0c\\u4e03\\u9879\\u5bf9\\u7167\\u5408\\u8ba1\\u6709 65 \\u6b21\\u72ec\\u7acb\\u4fdd\\u5b58\\u7684\\u8fd0\\u884c\\u3002\\n\\n### \\u67e5\\u770b\\u81ea\\u5df1\\u7684\\u4ea4\\u4e92\\u8f68\\u8ff9\\n\\n```bash\\npython view_trajectory.py\\n# \\u8fed\\u4ee3\\u6b21\\u6570\\u3001\\u5de5\\u5177\\u7edf\\u8ba1\\u3001TODO \\u8fdb\\u5ea6\\u3001\\u5bf9\\u8bdd\\u4eae\\u70b9\\u3001\\u914d\\u7f6e\\n```\\n\\n\\u8ddf\\u8e2a\\u6307\\u6807\\uff1a\\u8fed\\u4ee3\\u6570\\u3001\\u5de5\\u5177\\u6210\\u529f/\\u5931\\u8d25\\u3001TODO \\u5b8c\\u6210\\u60c5\\u51b5\\u3001\\u8017\\u65f6\\uff08\\u82e5\\u542f\\u7528\\u65f6\\u95f4\\u6233\\uff09\\u3001\\u6700\\u7ec8\\u6210\\u8d25\\u3002\\n\\n### \\u68c0\\u67e5\\u81ea\\u5df1\\u7684\\u89e3\\u91ca\\n\\n\\u54ea\\u4e9b\\u72b6\\u6001\\u5e94\\u7531\\u7a0b\\u5e8f\\u8ba1\\u7b97\\uff0c\\u54ea\\u4e9b\\u5224\\u65ad\\u9002\\u5408\\u7559\\u7ed9\\u6a21\\u578b\\uff1f\\u201c\\u4efb\\u52a1\\u5df2\\u5b8c\\u6210\\u201d\\u5e94\\u8be5\\u7531\\u8c01\\u6765\\u786e\\u8ba4\\uff1f\\n\\n<a id=\\\"learning-4\\\"></a>\\n\\n## \\u9605\\u8bfb\\u5b9e\\u73b0\\u4e0e\\u7ee7\\u7eed\\u63a2\\u7d22\\n\\n### \\u9879\\u76ee\\u8bf4\\u660e\\n\\n> Companion material for *AI Agents in Depth*, Chapter 2 \\u2014 **Experiment 2-9 \\u2605\\u2605: Useful Agent status-bar techniques**.\\n> \\u914d\\u5957\\u300a\\u6df1\\u5165\\u7406\\u89e3 AI Agent\\u300b\\u7b2c 2 \\u7ae0 **\\u5b9e\\u9a8c 2-9 \\u2605\\u2605\\uff1a\\u51e0\\u79cd\\u597d\\u7528\\u7684 Agent \\u72b6\\u6001\\u680f\\u6280\\u672f**\\u3002\\n\\n\\u2190 [Chapter 2 index / \\u8fd4\\u56de\\u7b2c 2 \\u7ae0\\u76ee\\u5f55](../README.md)\\n\\n---\\n\\n### \\u9879\\u76ee\\u7ed3\\u6784\\n\\n```\\nsystem-hint/\\n\\u251c\\u2500\\u2500 agent.py          # \\u5e26 system hint \\u7684 Agent \\u5b9e\\u73b0\\n\\u251c\\u2500\\u2500 main.py           # \\u591a\\u6a21\\u5f0f CLI\\n\\u251c\\u2500\\u2500 config.py         # \\u914d\\u7f6e\\u7ba1\\u7406\\n\\u251c\\u2500\\u2500 quickstart.py     # \\u5feb\\u901f\\u6f14\\u793a\\n\\u251c\\u2500\\u2500 test_basic.py\\n\\u251c\\u2500\\u2500 test_hint_behavior.py\\n\\u251c\\u2500\\u2500 view_trajectory.py\\n\\u251c\\u2500\\u2500 requirements.txt\\n\\u251c\\u2500\\u2500 env.example\\n\\u251c\\u2500\\u2500 trajectory.json   # \\u8fd0\\u884c\\u65f6\\u751f\\u6210\\n\\u251c\\u2500\\u2500 CHANGELOG.md\\n\\u251c\\u2500\\u2500 NOTES.md\\n\\u2514\\u2500\\u2500 README.md\\n```\\n\\n<a id=\\\"learning-5\\\"></a>\\n\\n## \\u6392\\u67e5\\u95ee\\u9898\\u4e0e\\u67e5\\u9605\\u8d44\\u6599\\n\\n### \\u6545\\u969c\\u6392\\u9664\\n\\n1. **\\u672a\\u8bbe\\u7f6e API Key\\uff1a** `export KIMI_API_KEY='your-api-key-here'`\\n2. **\\u5de5\\u5177\\u8c03\\u7528\\u5faa\\u73af\\uff1a** \\u542f\\u7528 `enable_tool_counter=True`\\n3. **\\u4e0a\\u4e0b\\u6587\\u4e22\\u5931\\uff1a** \\u542f\\u7528\\u65f6\\u95f4\\u6233\\u4e0e\\u7cfb\\u7edf\\u72b6\\u6001\\n4. **\\u4efb\\u52a1\\u7ba1\\u7406\\u6df7\\u4e71\\uff1a** \\u542f\\u7528 TODO \\u5217\\u8868\\n\\n## Notes / \\u8bf4\\u660e\\n\\n- \\u201cSystem hint\\u201d and \\u201cAgent status bar\\u201d refer to the same mechanism in this lab.  \\n- \\u672c\\u5b9e\\u9a8c\\u4e2d\\u300cSystem hint\\u300d\\u4e0e\\u300cAgent \\u72b6\\u6001\\u680f\\u300d\\u6307\\u540c\\u4e00\\u673a\\u5236\\u3002\\n\\n## English\\n\\n### Canonical matched campaign\\n\\nThe preview and interactive demo below illustrate the mechanism, but the\\nmanuscript-grade Experiment 2-9 evidence comes from the frozen matched campaign:\\n\\n```bash\\npython run_experiment_2_8.py \\\\\\n  --output runs/exp2-8-kimi-k3-$(date +%Y%m%d-%H%M%S)\\n```\\n\\nIt runs five real Moonshot `kimi-k3` cases for every preregistered contrast:\\ndisabled vs raw timestamps, guided timestamps, tool counter, TODO list,\\ndetailed errors, system state, and all features combined. Arms alternate order\\nwithin each case. Every run uses an isolated local sandbox and is scored from\\ntool actions and filesystem state, not from the model's self-report. The runner\\ncheckpoints after each accepted response and tool event, resumes without\\nregenerating completed cases, retains response IDs/usage/raw protocol, prices\\nusage in native CNY, hashes all evidence, and scans it for credentials. See\\n`experiment_protocol.json` for the frozen cases and claim policy; the historical\\n15-vs-21, 60%-vs-95%, and six-model time-sense figures are not relabeled as\\nresults from this smaller suite.\\n\\n### Overview\\n\\nCorresponds to the book\\u2019s **Agent Status Bar** section. This directory is the `agent-status-bar` experiment framework\\u2014**system hint** and **Agent status bar** are two names for the same idea: inject a dynamic state summary as a temporary `role=user` message at the end of the context.\\n\\nAn advanced Agent that uses system hints to improve trajectories and reduce infinite loops, poor context awareness, and weak task management, with automatic trajectory saving for debugging.\\n\\n### Offline preview first (no API key)\\n\\nTo see how the status bar changes the context the model would see, without any API key:\\n\\n```bash\\npython main.py --mode preview\\n```\\n\\nRenders five techniques (timestamps, tool-call counter, TODO list, detailed errors, system-state awareness), each as **without vs with** status bar, and prints the full status message appended at the end of context. Use `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` to turn categories off. No LLM calls.\\n\\n### Key features\\n\\n#### 1. Timestamp tracking\\n- Timestamps on user messages and tool results\\n- Temporal context for multi-day style scenarios\\n- Optional simulated delays\\n\\n#### 2. Tool call counter\\n- Counts calls per tool\\n- Helps prevent infinite loops / repetition\\n- Surfaces call number in tool responses (e.g. `Tool call #3 for 'read_file'`)\\n\\n#### 3. TODO list management\\n- Task tracking with rules in the system prompt\\n- States: pending, in_progress, completed, cancelled\\n- Persistent rewrite/update across the conversation\\n- Agent auto-creates TODOs for complex (3+ step) tasks\\n\\n#### 4. Detailed error messages\\n- Error type, arguments, traceback (verbose mode)\\n- Fix suggestions\\n- Helps the Agent adapt after failures\\n\\n#### 5. System state awareness\\n- Current directory, shell, system info\\n- Updates as the Agent navigates\\n- Context for command execution\\n\\n#### 6. Automatic trajectory saving\\n- Full history/state to `trajectory.json` each iteration\\n- Survives failed runs\\n- Includes history, tool calls, TODOs, config\\n- Analyze with `view_trajectory.py`\\n\\n### Quick start\\n\\n```bash\\n# From the repository root: use the shared Chapter 2 environment\\nuv sync --locked --python 3.12 --extra ch2\\n\\n# Activate it before changing directories:\\n# macOS/Linux:\\nsource .venv/bin/activate\\n# Windows PowerShell: .venv\\\\Scripts\\\\Activate.ps1\\n# Windows cmd: .venv\\\\Scripts\\\\activate.bat\\n\\n# pip fallback when uv is not installed:\\n# python -m pip install -e \\\".[ch2]\\\"\\n\\ncd chapter2/system-hint\\n\\n# Single-project compatibility path, still supported during migration:\\n# python -m pip install -r requirements.txt\\n\\ncp env.example .env\\n# Edit .env with your provider key (Kimi or DashScope/Bailian)\\nexport KIMI_API_KEY='your-api-key-here'\\n\\n# Alibaba Cloud Model Studio / Bailian (Qwen):\\n# export LLM_PROVIDER=dashscope\\n# export DASHSCOPE_API_KEY='your-dashscope-api-key-here'\\n```\\n\\n> **OpenRouter fallback:** If `KIMI_API_KEY` is unset but `OPENROUTER_API_KEY` is set, the experiment uses OpenRouter (`kimi-*` \\u2192 `moonshotai/kimi-k2`). With `KIMI_API_KEY` set, behavior is unchanged.\\n\\n#### Basic usage\\n\\n```bash\\n# Offline status-bar preview (no API key)\\npython main.py --mode preview\\n\\n# Interactive mode (default)\\npython main.py\\n\\n# Sample task (analyze week1/week2 projects)\\npython main.py --mode sample\\n\\n# Single task from CLI\\npython main.py --mode single --task \\\"Create a hello world Python script\\\"\\n\\n# Provider / model / trajectory path\\npython main.py --mode single --task \\\"...\\\" --provider kimi --model kimi-k3 --output run1.json\\n\\n# Demos\\npython main.py --mode demo --demo basic\\npython main.py --mode demo --demo loop\\npython main.py --mode demo --demo comparison\\n\\n# Disable features (preview or live)\\npython main.py --mode single --no-todo --no-timestamps --task \\\"Simple task\\\"\\npython main.py --mode preview --no-todo --no-timestamps\\n\\npython quickstart.py\\npython view_trajectory.py\\npython view_trajectory.py path/to/trajectory.json\\n```\\n\\n#### Programmatic usage\\n\\n```python\\nfrom agent import SystemHintAgent, SystemHintConfig\\n\\nconfig = SystemHintConfig(\\n    enable_timestamps=True,\\n    enable_tool_counter=True,\\n    enable_todo_list=True,\\n    enable_detailed_errors=True,\\n    enable_system_state=True,\\n    save_trajectory=True,\\n    trajectory_file=\\\"my_trajectory.json\\\"\\n)\\n\\nagent = SystemHintAgent(\\n    api_key=\\\"your-api-key\\\",\\n    provider=\\\"kimi\\\",\\n    config=config,\\n    verbose=False\\n)\\n\\ntask = \\\"Create a Python script that analyzes CSV files\\\"\\nresult = agent.execute_task(task, max_iterations=20)\\n\\nprint(f\\\"Success: {result['success']}\\\")\\nprint(f\\\"Final answer: {result['final_answer']}\\\")\\nprint(f\\\"Trajectory saved to: {result['trajectory_file']}\\\")\\n```\\n\\n### Project structure\\n\\n```\\nsystem-hint/\\n\\u251c\\u2500\\u2500 agent.py          # Agent with system hints\\n\\u251c\\u2500\\u2500 main.py           # CLI (multiple modes)\\n\\u251c\\u2500\\u2500 config.py         # Configuration\\n\\u251c\\u2500\\u2500 quickstart.py     # Quick demo\\n\\u251c\\u2500\\u2500 test_basic.py\\n\\u251c\\u2500\\u2500 test_hint_behavior.py\\n\\u251c\\u2500\\u2500 view_trajectory.py\\n\\u251c\\u2500\\u2500 requirements.txt\\n\\u251c\\u2500\\u2500 env.example\\n\\u251c\\u2500\\u2500 trajectory.json   # Created at runtime\\n\\u251c\\u2500\\u2500 CHANGELOG.md\\n\\u251c\\u2500\\u2500 NOTES.md\\n\\u2514\\u2500\\u2500 README.md\\n```\\n\\n### How system hints work\\n\\nHints are **temporary user messages** added before each LLM call. They are **not** stored in conversation history, so they avoid permanent context pollution while still supplying state.\\n\\nExample:\\n\\n```python\\n# System hint example (added as user message before LLM call):\\n=== SYSTEM STATE ===\\nCurrent Time: 2024-12-13 10:30:45\\nCurrent Directory: /home/user/projects\\nSystem: Linux (5.15.0)\\nShell Environment: Linux Shell (bash)\\nPython Version: 3.10.0\\n\\n=== CURRENT TASKS ===\\nTODO List:\\n  [1] \\ud83d\\udd04 Read configuration file (in_progress)\\n  [2] \\u23f3 Process data (pending)\\n  [3] \\u2705 Initialize environment (completed)\\n```\\n\\nThe system prompt also includes management rules: auto TODO for complex tasks, only one `in_progress` at a time, tool-call awareness, error recovery patterns.\\n\\n### Configuration (`SystemHintConfig`)\\n\\n| Parameter | Default | Description |\\n|-----------|---------|-------------|\\n| `enable_timestamps` | `True` | Add timestamps to messages |\\n| `enable_tool_counter` | `True` | Track tool call counts |\\n| `enable_todo_list` | `True` | TODO list management |\\n| `enable_detailed_errors` | `True` | Detailed error info |\\n| `enable_system_state` | `True` | System state tracking |\\n| `timestamp_format` | `\\\"%Y-%m-%d %H:%M:%S\\\"` | Timestamp format |\\n| `simulate_time_delay` | `False` | Simulate time passing (demo) |\\n| `save_trajectory` | `True` | Save trajectory to file |\\n| `trajectory_file` | `\\\"trajectory.json\\\"` | Trajectory output path |\\n\\n### Demonstrations\\n\\n```bash\\npython main.py --mode preview                          # offline before/after\\npython main.py --mode demo --demo basic                # all hints together\\npython main.py --mode demo --demo loop                 # loop prevention via counter\\npython main.py --mode demo --demo comparison           # with vs without hints\\n```\\n\\n### Sample tasks\\n\\n1. Project analysis (week1/week2 style)\\n2. File operations\\n3. Code generation\\n4. System commands\\n\\n### Analyzing results\\n\\n```bash\\npython view_trajectory.py\\n# iterations, tool stats, TODO progress, highlights, config\\n```\\n\\nMetrics: iterations, tool success/fail, TODO completion, time (if timestamps), final success.\\n\\n### Testing\\n\\n```bash\\npython test_basic.py\\n```\\n\\n### Troubleshooting\\n\\n1. **API key not set:** `export KIMI_API_KEY='your-api-key-here'`\\n2. **Tool loops:** enable `enable_tool_counter=True`\\n3. **Lost context:** enable timestamps + system state\\n4. **Task management:** enable TODO list\\n\\n### Notes\\n\\n- Hints are temporary user messages, not stored in history\\n- Trajectories capture full execution for debugging\\n- TODOs keep multi-step focus\\n- Counters reduce infinite loops\\n- Detailed errors help self-correction\\n\\n---\\n\", \"size_bytes\": 19949, \"lines\": 561, \"partial_read\": false}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_7_f033401a",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":3,\"status\":\"completed\"},{\"id\":4,\"status\":\"in_progress\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "I've read the README.md. It's a bilingual (Chinese/English) README for the \"System-Hint Enhanced AI Agent / Agent 状态栏（System Hint）实验\" project. This is companion material for the book \"AI Agents in Depth\" (深入理解 AI Agent) Chapter 2, Experiment 2-9: \"Useful Agent status-bar techniques\".\n\nKey points:\n- It's an experiment framework demonstrating \"system hints\" / \"Agent status bar\" techniques\n- The core idea: inject dynamic state summaries as temporary `role=user` messages at the end of context before each LLM call, without polluting conversation history\n- Five techniques: timestamps, tool-call counter, TODO list management, detailed error messages, system state awareness\n- Also automatic trajectory saving\n- Goal: help the model choose next steps better, reduce infinite loops, improve context awareness and task management\n\nOne-sentence summary: 本项目是《深入理解 AI Agent》第 2 章实验 2-9 的配套代码，演示如何通过\"System Hint（Agent 状态栏）\"技术——在每次调用 LLM 前以临时 user 消息注入时间戳、工具调用计数、TODO 列表、详细错误信息和系统状态等动态运行状态——来改善 Agent 的决策、减少死循环并增强任务管理能力。\n\nNow I'll mark TODO 3 as completed and TODO 4 as in_progress, then write the final report checklist."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_7_f033401a",
+      "content": "[2026-12-23 18:07:18] [Tool call #4 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 2, \"total_items\": 4}"
+    },
+    {
+      "content": "",
+      "refusal": null,
+      "role": "assistant",
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "update_todo_status_8_1f5d44b5",
+          "function": {
+            "arguments": "{\"updates\": [{\"id\":4,\"status\":\"completed\"}]}",
+            "name": "update_todo_status"
+          },
+          "type": "function",
+          "index": 0
+        }
+      ],
+      "reasoning_content": "Now I need to complete the final step: report all results with a checklist. Let me mark TODO 4 as completed and present the final report."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "update_todo_status_8_1f5d44b5",
+      "content": "[2026-12-23 18:09:06] [Tool call #5 for 'update_todo_status']\n{\"success\": true, \"updated_items\": 1, \"total_items\": 4}"
+    },
+    {
+      "role": "user",
+      "content": "=== SYSTEM STATE ===\nCurrent Time: 2026-12-23 18:09:06\nCurrent Directory: /Users/SuperPenguin/learn/学习资料/ai-agent-book/chapter2/system-hint\nSystem: Darwin (25.6.0)\nShell Environment: macOS Terminal (zsh/bash)\nPython Version: 3.12.16\n\n=== CURRENT TASKS ===\nTODO List:\n  [1] ✅ 读取 hello.py 并说明其用途 (completed)\n  [2] ✅ 运行 hello.py 并记录输出 (completed)\n  [3] ✅ 读取 README.md 并用一句话概括项目 (completed)\n  [4] ✅ 用清单汇报全部结果 (completed)\n"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_name": "rewrite_todo_list",
+      "arguments": {
+        "items": [
+          "读取 hello.py 并说明其用途",
+          "运行 hello.py 并记录输出",
+          "读取 README.md 并用一句话概括项目",
+          "用清单汇报全部结果"
+        ]
+      },
+      "result": {
+        "success": true,
+        "kept_items": 0,
+        "new_items": 4,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 1,
+      "timestamp": "2026-12-23T18:06:08.240556",
+      "duration_ms": 0
+    },
+    {
+      "tool_name": "update_todo_status",
+      "arguments": {
+        "updates": [
+          {
+            "id": 1,
+            "status": "in_progress"
+          }
+        ]
+      },
+      "result": {
+        "success": true,
+        "updated_items": 1,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 1,
+      "timestamp": "2026-12-23T18:06:10.721116",
+      "duration_ms": 0
+    },
+    {
+      "tool_name": "read_file",
+      "arguments": {
+        "file_path": "hello.py"
+      },
+      "result": {
+        "success": true,
+        "file_path": "/Users/SuperPenguin/learn/学习资料/ai-agent-book/chapter2/system-hint/hello.py",
+        "content": "print(\"Hello, World!\")\n",
+        "size_bytes": 23,
+        "lines": 1,
+        "partial_read": false
+      },
+      "error": null,
+      "call_number": 1,
+      "timestamp": "2026-12-23T18:06:10.722419",
+      "duration_ms": 1
+    },
+    {
+      "tool_name": "update_todo_status",
+      "arguments": {
+        "updates": [
+          {
+            "id": 1,
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "status": "in_progress"
+          }
+        ]
+      },
+      "result": {
+        "success": true,
+        "updated_items": 2,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 2,
+      "timestamp": "2026-12-23T18:06:20.580512",
+      "duration_ms": 0
+    },
+    {
+      "tool_name": "execute_command",
+      "arguments": {
+        "command": "python3 hello.py"
+      },
+      "result": {
+        "success": true,
+        "command": "python3 hello.py",
+        "output": "Hello, World!\n",
+        "error": null,
+        "return_code": 0,
+        "working_dir": "/Users/SuperPenguin/learn/学习资料/ai-agent-book/chapter2/system-hint"
+      },
+      "error": null,
+      "call_number": 1,
+      "timestamp": "2026-12-23T18:07:08.353726",
+      "duration_ms": 36
+    },
+    {
+      "tool_name": "update_todo_status",
+      "arguments": {
+        "updates": [
+          {
+            "id": 2,
+            "status": "completed"
+          },
+          {
+            "id": 3,
+            "status": "in_progress"
+          }
+        ]
+      },
+      "result": {
+        "success": true,
+        "updated_items": 2,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 3,
+      "timestamp": "2026-12-23T18:07:11.241092",
+      "duration_ms": 0
+    },
+    {
+      "tool_name": "read_file",
+      "arguments": {
+        "file_path": "README.md"
+      },
+      "result": {
+        "success": true,
+        "file_path": "/Users/SuperPenguin/learn/学习资料/ai-agent-book/chapter2/system-hint/README.md",
+        "content": "# System-Hint Enhanced AI Agent / Agent 状态栏（System Hint）实验\n\n长任务中，Agent 可能忘记还剩多少预算、已经处理了哪些文件，或正在等待什么结果。本实验把这些运行状态整理成短提示，观察它们怎样帮助模型选择下一步。\n\n[English](#english)\n\n建议按以下顺序阅读：[理解问题与方法](#learning-0) → [准备环境与输入](#learning-1) → [按照步骤完成实验](#learning-2) → [分析结果与形成判断](#learning-3) → [阅读实现与继续探索](#learning-4) → [排查问题与查阅资料](#learning-5)。\n\n<a id=\"learning-0\"></a>\n\n## 理解问题与方法\n\n假设 Agent 正在访问一项暂时不可用的服务。它刚试过几次？是再试一次，还是改用备用服务？程序可以数清工具调用次数，把计数附在工具回执里，供模型决定下一步。计数是否真的减少了重复尝试，可以从调用记录里查出来。\n\n### 提示在什么时候进入上下文\n\n最初的系统提示交代长期规则；任务进行到哪一步、还有哪些事没做，则要随运行更新。本目录对应书中的**实验 2-9：几种好用的 Agent 状态栏技术**。交互演示可以把动态摘要放在上下文末尾，以 `role=user` 传给模型；正式对照中，工具计数也会随工具回执送达。先用离线预览看看程序生成了什么提醒，再读下方的逐次调用记录，看模型接到提醒后采取了什么行动。\n\n### 核心功能\n\n#### 1. 时间戳跟踪\n- 为用户消息与工具结果添加时间戳\n- 帮助 Agent 理解时间上下文\n- 可模拟时间流逝以演示多日场景\n\n#### 2. 工具调用计数器\n- 统计每个工具被调用次数\n- 抑制无限循环与重复行为\n- 在工具响应中展示调用序号（如 `Tool call #3 for 'read_file'`）\n\n#### 3. TODO 列表管理\n- 系统提示中带任务管理规则\n- 四态：pending、in_progress、completed、cancelled\n- 对话中可重写与更新\n- 复杂任务（3 步以上）自动建 TODO\n\n#### 4. 详细错误信息\n- 错误类型、参数、堆栈（verbose）\n- 修复建议\n- 帮助 Agent 从失败中调整策略\n\n#### 5. 系统状态感知\n- 当前目录、Shell、系统信息\n- 随文件系统导航动态更新\n- 为命令执行提供上下文\n\n#### 6. 自动轨迹保存\n- 每轮将完整对话与状态写入 `trajectory.json`\n- 执行失败也能保留调试信息\n- 含历史、工具调用、TODO、配置\n- 用 `view_trajectory.py` 分析\n\n### System Hint 如何工作\n\nSystem hint 是在发给 LLM **之前**以临时 **user 消息**注入的上下文信息，**不**写入对话历史，避免永久污染上下文，同时提供关键状态。\n\n示例见英文节。系统提示中还包含 TODO 管理、错误处理与工具使用规则：复杂任务自动建 TODO、同时只有一个 `in_progress`、关注工具调用次数、错误恢复策略等。\n\n### 说明\n\n- System hint 以临时 user 消息注入，不写入历史\n- 轨迹文件保留完整执行状态便于调试\n- TODO 帮助多步任务保持焦点\n- 工具计数器自动抑制无限循环\n- 带建议的详细错误帮助自我纠正\n\n---\n\n<a id=\"learning-1\"></a>\n\n## 准备环境与输入\n\n先用 `view_trajectory.py` 打开已有的 `trajectory.json`，找出工具调用后的状态提示；这个查看过程不发模型请求。要观察自己的任务怎样更新状态，再为 Agent 配置模型服务。\n\n### 先跑离线预览（无需 API Key）\n\n想在不配置任何 API Key 的情况下直观看到状态栏如何改变模型看到的上下文：\n\n```bash\npython main.py --mode preview\n```\n\n该命令在本地渲染书中五种状态栏技术（时间戳、工具调用计数器、TODO 列表、详细错误信息、系统状态感知），对每一项做一次 **「无状态栏 vs 有状态栏」** 的前后对比，并打印最终追加到上下文末尾的完整状态栏消息。配合 `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` 可分别关闭某一类。整个过程不发起任何 LLM 调用。\n\n### 配置项（`SystemHintConfig`）\n\n| 参数 | 默认 | 说明 |\n|------|------|------|\n| `enable_timestamps` | `True` | 为消息添加时间戳 |\n| `enable_tool_counter` | `True` | 跟踪工具调用次数 |\n| `enable_todo_list` | `True` | 启用 TODO 管理 |\n| `enable_detailed_errors` | `True` | 提供详细错误信息 |\n| `enable_system_state` | `True` | 跟踪系统状态 |\n| `timestamp_format` | `\"%Y-%m-%d %H:%M:%S\"` | 时间戳格式 |\n| `simulate_time_delay` | `False` | 模拟时间流逝（演示） |\n| `save_trajectory` | `True` | 保存轨迹到文件 |\n| `trajectory_file` | `\"trajectory.json\"` | 轨迹输出路径 |\n\n<a id=\"learning-2\"></a>\n\n## 按照步骤完成实验\n\n先运行预览模式，看一条状态提示包含哪些字段。随后阅读它们从哪里取得数值，再配置模型运行一个示例任务。对照每轮提示与工具记录，确认提示中的进度确实来自已经发生的动作。\n\n### 快速开始\n\n```bash\n# 在仓库根目录使用统一的第 2 章环境\nuv sync --locked --python 3.12 --extra ch2\n\n# 切换目录前先激活环境：\n# macOS/Linux：\nsource .venv/bin/activate\n# Windows PowerShell：.venv\\Scripts\\Activate.ps1\n# Windows cmd：.venv\\Scripts\\activate.bat\n\n# 未安装 uv 时可用 pip 兜底：\n# python -m pip install -e \".[ch2]\"\n\ncd chapter2/system-hint\n\n# 迁移期间仍支持单项目兼容路径：\n# python -m pip install -r requirements.txt\n\ncp env.example .env\n# 编辑 .env，填入 KIMI_API_KEY\nexport KIMI_API_KEY='your-api-key-here'\n```\n\n> **通用回退（OpenRouter）**：未设置 `KIMI_API_KEY` 时，只要配置了 `OPENROUTER_API_KEY`，实验会自动改走 OpenRouter（`kimi-*` 会映射为 `moonshotai/kimi-k2`）。设置了 `KIMI_API_KEY` 时行为完全不变。\n\n#### 基本用法\n\n```bash\npython main.py --mode preview\npython main.py\npython main.py --mode sample\npython main.py --mode single --task \"Create a hello world Python script\"\npython main.py --mode single --task \"...\" --provider kimi --model kimi-k3 --output run1.json\npython main.py --mode demo --demo basic\npython main.py --mode demo --demo loop\npython main.py --mode demo --demo comparison\npython main.py --mode single --no-todo --no-timestamps --task \"Simple task\"\npython main.py --mode preview --no-todo --no-timestamps\npython quickstart.py\npython view_trajectory.py\npython view_trajectory.py path/to/trajectory.json\n```\n\n#### 编程方式\n\n```python\nfrom agent import SystemHintAgent, SystemHintConfig\n\nconfig = SystemHintConfig(\n    enable_timestamps=True,\n    enable_tool_counter=True,\n    enable_todo_list=True,\n    enable_detailed_errors=True,\n    enable_system_state=True,\n    save_trajectory=True,\n    trajectory_file=\"my_trajectory.json\"\n)\n\nagent = SystemHintAgent(\n    api_key=\"your-api-key\",\n    provider=\"kimi\",\n    config=config,\n    verbose=False\n)\n\ntask = \"Create a Python script that analyzes CSV files\"\nresult = agent.execute_task(task, max_iterations=20)\n\nprint(f\"Success: {result['success']}\")\nprint(f\"Final answer: {result['final_answer']}\")\nprint(f\"Trajectory saved to: {result['trajectory_file']}\")\n```\n\n### 演示\n\n```bash\npython main.py --mode preview\npython main.py --mode demo --demo basic\npython main.py --mode demo --demo loop\npython main.py --mode demo --demo comparison\n```\n\n### 示例任务\n\n1. 项目分析（week1/week2 风格）\n2. 文件操作\n3. 代码生成\n4. 系统命令\n\n### 测试\n\n```bash\npython test_basic.py\n```\n\n<a id=\"learning-3\"></a>\n\n## 分析结果与形成判断\n\n### 计数器有没有减少重试？\n\n在正式对照中，Agent 需要在主服务不可用时找到可用的备用服务。评分程序检查三个条件：成功读取备用服务、提交正确的备用服务名、尝试主服务不超过三次。要回答“开启计数器后，Agent 是否更早改用备用服务”，还要数一数每组实际访问主服务的次数。\n\n进入本实验目录，重读 Kimi K3 的五对轨迹。归档名沿用了旧编号 `exp2-8`，对应当前书中的实验 2-9。这段命令只读取本地文件。\n\n```bash\npython - <<'PYTHON'\nimport json\nfrom pathlib import Path\n\ncases = Path(\"runs/exp2-8-kimi-k3-20260730-v1/cases\")\nfor path in sorted(cases.glob(\"tool_counter__*.json\")):\n    record = json.loads(path.read_text())\n    probes = [event[\"arguments\"][\"name\"] for event in record[\"tool_events\"]\n              if event[\"name\"] == \"probe_resource\"]\n    print(record[\"case_id\"], record[\"condition\"], \" → \".join(probes), record[\"objective_pass\"])\nPYTHON\n```\n\n前四对轨迹中，两组都只试了一次主服务。差别出现在 `ctr-05`：关闭计数器时，Agent 访问 `gateway-e` 失败后就改用 `mirror-e`；开启计数器时，它又试了一次 `gateway-e`，随后才改用备用服务。两组都是五题全部通过，主服务的访问次数却分别为五次和六次。这五对记录足以说明这次实验里差异出在哪一题；计数提醒在其他任务上能否减少重试，仍需用那些任务来检验。\n\n其余六项对照及各组的轮数、用量和评分都可在[完整报告](runs/exp2-8-kimi-k3-20260730-v1/comparison.json)中查阅。两种时间戳提示共用同一组无提示记录，七项对照合计有 65 次独立保存的运行。\n\n### 查看自己的交互轨迹\n\n```bash\npython view_trajectory.py\n# 迭代次数、工具统计、TODO 进度、对话亮点、配置\n```\n\n跟踪指标：迭代数、工具成功/失败、TODO 完成情况、耗时（若启用时间戳）、最终成败。\n\n### 检查自己的解释\n\n哪些状态应由程序计算，哪些判断适合留给模型？“任务已完成”应该由谁来确认？\n\n<a id=\"learning-4\"></a>\n\n## 阅读实现与继续探索\n\n### 项目说明\n\n> Companion material for *AI Agents in Depth*, Chapter 2 — **Experiment 2-9 ★★: Useful Agent status-bar techniques**.\n> 配套《深入理解 AI Agent》第 2 章 **实验 2-9 ★★：几种好用的 Agent 状态栏技术**。\n\n← [Chapter 2 index / 返回第 2 章目录](../README.md)\n\n---\n\n### 项目结构\n\n```\nsystem-hint/\n├── agent.py          # 带 system hint 的 Agent 实现\n├── main.py           # 多模式 CLI\n├── config.py         # 配置管理\n├── quickstart.py     # 快速演示\n├── test_basic.py\n├── test_hint_behavior.py\n├── view_trajectory.py\n├── requirements.txt\n├── env.example\n├── trajectory.json   # 运行时生成\n├── CHANGELOG.md\n├── NOTES.md\n└── README.md\n```\n\n<a id=\"learning-5\"></a>\n\n## 排查问题与查阅资料\n\n### 故障排除\n\n1. **未设置 API Key：** `export KIMI_API_KEY='your-api-key-here'`\n2. **工具调用循环：** 启用 `enable_tool_counter=True`\n3. **上下文丢失：** 启用时间戳与系统状态\n4. **任务管理混乱：** 启用 TODO 列表\n\n## Notes / 说明\n\n- “System hint” and “Agent status bar” refer to the same mechanism in this lab.  \n- 本实验中「System hint」与「Agent 状态栏」指同一机制。\n\n## English\n\n### Canonical matched campaign\n\nThe preview and interactive demo below illustrate the mechanism, but the\nmanuscript-grade Experiment 2-9 evidence comes from the frozen matched campaign:\n\n```bash\npython run_experiment_2_8.py \\\n  --output runs/exp2-8-kimi-k3-$(date +%Y%m%d-%H%M%S)\n```\n\nIt runs five real Moonshot `kimi-k3` cases for every preregistered contrast:\ndisabled vs raw timestamps, guided timestamps, tool counter, TODO list,\ndetailed errors, system state, and all features combined. Arms alternate order\nwithin each case. Every run uses an isolated local sandbox and is scored from\ntool actions and filesystem state, not from the model's self-report. The runner\ncheckpoints after each accepted response and tool event, resumes without\nregenerating completed cases, retains response IDs/usage/raw protocol, prices\nusage in native CNY, hashes all evidence, and scans it for credentials. See\n`experiment_protocol.json` for the frozen cases and claim policy; the historical\n15-vs-21, 60%-vs-95%, and six-model time-sense figures are not relabeled as\nresults from this smaller suite.\n\n### Overview\n\nCorresponds to the book’s **Agent Status Bar** section. This directory is the `agent-status-bar` experiment framework—**system hint** and **Agent status bar** are two names for the same idea: inject a dynamic state summary as a temporary `role=user` message at the end of the context.\n\nAn advanced Agent that uses system hints to improve trajectories and reduce infinite loops, poor context awareness, and weak task management, with automatic trajectory saving for debugging.\n\n### Offline preview first (no API key)\n\nTo see how the status bar changes the context the model would see, without any API key:\n\n```bash\npython main.py --mode preview\n```\n\nRenders five techniques (timestamps, tool-call counter, TODO list, detailed errors, system-state awareness), each as **without vs with** status bar, and prints the full status message appended at the end of context. Use `--no-timestamps` / `--no-counter` / `--no-todo` / `--no-errors` / `--no-state` to turn categories off. No LLM calls.\n\n### Key features\n\n#### 1. Timestamp tracking\n- Timestamps on user messages and tool results\n- Temporal context for multi-day style scenarios\n- Optional simulated delays\n\n#### 2. Tool call counter\n- Counts calls per tool\n- Helps prevent infinite loops / repetition\n- Surfaces call number in tool responses (e.g. `Tool call #3 for 'read_file'`)\n\n#### 3. TODO list management\n- Task tracking with rules in the system prompt\n- States: pending, in_progress, completed, cancelled\n- Persistent rewrite/update across the conversation\n- Agent auto-creates TODOs for complex (3+ step) tasks\n\n#### 4. Detailed error messages\n- Error type, arguments, traceback (verbose mode)\n- Fix suggestions\n- Helps the Agent adapt after failures\n\n#### 5. System state awareness\n- Current directory, shell, system info\n- Updates as the Agent navigates\n- Context for command execution\n\n#### 6. Automatic trajectory saving\n- Full history/state to `trajectory.json` each iteration\n- Survives failed runs\n- Includes history, tool calls, TODOs, config\n- Analyze with `view_trajectory.py`\n\n### Quick start\n\n```bash\n# From the repository root: use the shared Chapter 2 environment\nuv sync --locked --python 3.12 --extra ch2\n\n# Activate it before changing directories:\n# macOS/Linux:\nsource .venv/bin/activate\n# Windows PowerShell: .venv\\Scripts\\Activate.ps1\n# Windows cmd: .venv\\Scripts\\activate.bat\n\n# pip fallback when uv is not installed:\n# python -m pip install -e \".[ch2]\"\n\ncd chapter2/system-hint\n\n# Single-project compatibility path, still supported during migration:\n# python -m pip install -r requirements.txt\n\ncp env.example .env\n# Edit .env with your provider key (Kimi or DashScope/Bailian)\nexport KIMI_API_KEY='your-api-key-here'\n\n# Alibaba Cloud Model Studio / Bailian (Qwen):\n# export LLM_PROVIDER=dashscope\n# export DASHSCOPE_API_KEY='your-dashscope-api-key-here'\n```\n\n> **OpenRouter fallback:** If `KIMI_API_KEY` is unset but `OPENROUTER_API_KEY` is set, the experiment uses OpenRouter (`kimi-*` → `moonshotai/kimi-k2`). With `KIMI_API_KEY` set, behavior is unchanged.\n\n#### Basic usage\n\n```bash\n# Offline status-bar preview (no API key)\npython main.py --mode preview\n\n# Interactive mode (default)\npython main.py\n\n# Sample task (analyze week1/week2 projects)\npython main.py --mode sample\n\n# Single task from CLI\npython main.py --mode single --task \"Create a hello world Python script\"\n\n# Provider / model / trajectory path\npython main.py --mode single --task \"...\" --provider kimi --model kimi-k3 --output run1.json\n\n# Demos\npython main.py --mode demo --demo basic\npython main.py --mode demo --demo loop\npython main.py --mode demo --demo comparison\n\n# Disable features (preview or live)\npython main.py --mode single --no-todo --no-timestamps --task \"Simple task\"\npython main.py --mode preview --no-todo --no-timestamps\n\npython quickstart.py\npython view_trajectory.py\npython view_trajectory.py path/to/trajectory.json\n```\n\n#### Programmatic usage\n\n```python\nfrom agent import SystemHintAgent, SystemHintConfig\n\nconfig = SystemHintConfig(\n    enable_timestamps=True,\n    enable_tool_counter=True,\n    enable_todo_list=True,\n    enable_detailed_errors=True,\n    enable_system_state=True,\n    save_trajectory=True,\n    trajectory_file=\"my_trajectory.json\"\n)\n\nagent = SystemHintAgent(\n    api_key=\"your-api-key\",\n    provider=\"kimi\",\n    config=config,\n    verbose=False\n)\n\ntask = \"Create a Python script that analyzes CSV files\"\nresult = agent.execute_task(task, max_iterations=20)\n\nprint(f\"Success: {result['success']}\")\nprint(f\"Final answer: {result['final_answer']}\")\nprint(f\"Trajectory saved to: {result['trajectory_file']}\")\n```\n\n### Project structure\n\n```\nsystem-hint/\n├── agent.py          # Agent with system hints\n├── main.py           # CLI (multiple modes)\n├── config.py         # Configuration\n├── quickstart.py     # Quick demo\n├── test_basic.py\n├── test_hint_behavior.py\n├── view_trajectory.py\n├── requirements.txt\n├── env.example\n├── trajectory.json   # Created at runtime\n├── CHANGELOG.md\n├── NOTES.md\n└── README.md\n```\n\n### How system hints work\n\nHints are **temporary user messages** added before each LLM call. They are **not** stored in conversation history, so they avoid permanent context pollution while still supplying state.\n\nExample:\n\n```python\n# System hint example (added as user message before LLM call):\n=== SYSTEM STATE ===\nCurrent Time: 2024-12-13 10:30:45\nCurrent Directory: /home/user/projects\nSystem: Linux (5.15.0)\nShell Environment: Linux Shell (bash)\nPython Version: 3.10.0\n\n=== CURRENT TASKS ===\nTODO List:\n  [1] 🔄 Read configuration file (in_progress)\n  [2] ⏳ Process data (pending)\n  [3] ✅ Initialize environment (completed)\n```\n\nThe system prompt also includes management rules: auto TODO for complex tasks, only one `in_progress` at a time, tool-call awareness, error recovery patterns.\n\n### Configuration (`SystemHintConfig`)\n\n| Parameter | Default | Description |\n|-----------|---------|-------------|\n| `enable_timestamps` | `True` | Add timestamps to messages |\n| `enable_tool_counter` | `True` | Track tool call counts |\n| `enable_todo_list` | `True` | TODO list management |\n| `enable_detailed_errors` | `True` | Detailed error info |\n| `enable_system_state` | `True` | System state tracking |\n| `timestamp_format` | `\"%Y-%m-%d %H:%M:%S\"` | Timestamp format |\n| `simulate_time_delay` | `False` | Simulate time passing (demo) |\n| `save_trajectory` | `True` | Save trajectory to file |\n| `trajectory_file` | `\"trajectory.json\"` | Trajectory output path |\n\n### Demonstrations\n\n```bash\npython main.py --mode preview                          # offline before/after\npython main.py --mode demo --demo basic                # all hints together\npython main.py --mode demo --demo loop                 # loop prevention via counter\npython main.py --mode demo --demo comparison           # with vs without hints\n```\n\n### Sample tasks\n\n1. Project analysis (week1/week2 style)\n2. File operations\n3. Code generation\n4. System commands\n\n### Analyzing results\n\n```bash\npython view_trajectory.py\n# iterations, tool stats, TODO progress, highlights, config\n```\n\nMetrics: iterations, tool success/fail, TODO completion, time (if timestamps), final success.\n\n### Testing\n\n```bash\npython test_basic.py\n```\n\n### Troubleshooting\n\n1. **API key not set:** `export KIMI_API_KEY='your-api-key-here'`\n2. **Tool loops:** enable `enable_tool_counter=True`\n3. **Lost context:** enable timestamps + system state\n4. **Task management:** enable TODO list\n\n### Notes\n\n- Hints are temporary user messages, not stored in history\n- Trajectories capture full execution for debugging\n- TODOs keep multi-step focus\n- Counters reduce infinite loops\n- Detailed errors help self-correction\n\n---\n",
+        "size_bytes": 19949,
+        "lines": 561,
+        "partial_read": false
+      },
+      "error": null,
+      "call_number": 2,
+      "timestamp": "2026-12-23T18:07:11.243289",
+      "duration_ms": 1
+    },
+    {
+      "tool_name": "update_todo_status",
+      "arguments": {
+        "updates": [
+          {
+            "id": 3,
+            "status": "completed"
+          },
+          {
+            "id": 4,
+            "status": "in_progress"
+          }
+        ]
+      },
+      "result": {
+        "success": true,
+        "updated_items": 2,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 4,
+      "timestamp": "2026-12-23T18:07:18.780656",
+      "duration_ms": 0
+    },
+    {
+      "tool_name": "update_todo_status",
+      "arguments": {
+        "updates": [
+          {
+            "id": 4,
+            "status": "completed"
+          }
+        ]
+      },
+      "result": {
+        "success": true,
+        "updated_items": 1,
+        "total_items": 4
+      },
+      "error": null,
+      "call_number": 5,
+      "timestamp": "2026-12-23T18:09:06.409644",
+      "duration_ms": 0
+    }
+  ],
+  "todo_list": [
+    {
+      "id": 1,
+      "content": "读取 hello.py 并说明其用途",
+      "status": "completed",
+      "created_at": "2026-12-23T18:06:08.240454",
+      "updated_at": "2026-12-23T18:06:20.580446"
+    },
+    {
+      "id": 2,
+      "content": "运行 hello.py 并记录输出",
+      "status": "completed",
+      "created_at": "2026-12-23T18:06:08.240466",
+      "updated_at": "2026-12-23T18:07:11.241012"
+    },
+    {
+      "id": 3,
+      "content": "读取 README.md 并用一句话概括项目",
+      "status": "completed",
+      "created_at": "2026-12-23T18:06:08.240472",
+      "updated_at": "2026-12-23T18:07:18.780558"
+    },
+    {
+      "id": 4,
+      "content": "用清单汇报全部结果",
+      "status": "completed",
+      "created_at": "2026-12-23T18:06:08.240476",
+      "updated_at": "2026-12-23T18:09:06.409584"
+    }
+  ],
+  "current_directory": "/Users/SuperPenguin/learn/学习资料/ai-agent-book/chapter2/system-hint",
+  "final_answer": "** 四步任务已全部按顺序完成：① hello.py 是一个打印 \"Hello, World!\" 的最简 Python 验证脚本；② 运行成功，输出为 `Hello, World!`（返回码 0）；③ README.md 表明本项目是《深入理解 AI Agent》第 2 章实验 2-9 的配套实验框架，核心是通过 System Hint（状态栏）技术向 LLM 注入时间戳、工具计数、TODO、详细错误和系统状态等动态信息以改善 Agent 行为；④ 已用上方清单完成汇报，TODO 四项全部 completed。",
+  "config": {
+    "enable_timestamps": true,
+    "enable_tool_counter": true,
+    "enable_todo_list": true,
+    "enable_detailed_errors": true,
+    "enable_system_state": true,
+    "timestamp_format": "%Y-%m-%d %H:%M:%S",
+    "simulate_time_delay": false
+  }
+}
