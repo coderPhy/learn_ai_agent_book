@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F7F8FC; font-family: Arial, Helvetica, sans-serif; color: #232A3B;
+  display: flex; flex-direction: column;
+}
+.hdr { margin: 24pt 40pt 0 40pt; }
+.kicker { font-size: 9pt; font-weight: bold; letter-spacing: 2.5pt; color: #E8A33D; margin: 0; }
+h1 { font-size: 22pt; color: #1B2440; margin: 3pt 0 0 0; }
+.rule { width: 56pt; height: 3pt; background: #E8A33D; margin-top: 6pt; }
+.content { flex: 1; display: flex; gap: 22pt; margin: 14pt 40pt 8pt 40pt; }
+.left { width: 400pt; }
+ul { margin: 0; padding-left: 14pt; }
+li { font-size: 11pt; line-height: 1.45; margin-bottom: 7pt; color: #232A3B; }
+li b { color: #1B2440; }
+.side { flex: 1; display: flex; flex-direction: column; gap: 12pt; }
+.box { background: #1E2A4A; border-radius: 8pt; padding: 14pt 16pt; }
+.box p { margin: 0; }
+.box .big { font-size: 20pt; font-weight: bold; color: #E8A33D; }
+.box .small { font-size: 9.5pt; color: #C9D2E8; margin-top: 4pt; }
+.goal { background: #FFFFFF; border: 1pt solid #DDE3F0; border-left: 4pt solid #2E8B8B; border-radius: 6pt; padding: 12pt 14pt; }
+.goal p { margin: 0; font-size: 10.5pt; line-height: 1.4; }
+.goal .t { font-weight: bold; color: #2E8B8B; font-size: 10pt; letter-spacing: 1pt; }
+.foot { margin: 0 40pt 12pt 40pt; display: flex; justify-content: space-between; }
+.foot p { font-size: 8pt; color: #5A6478; margin: 0; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <p class="kicker">01 &middot; BACKGROUND</p>
+  <h1>The Problem: Sequential Computation</h1>
+  <div class="rule"></div>
+</div>
+<div class="content">
+  <div class="left">
+    <ul>
+      <li><b>RNNs, LSTMs and GRUs</b> are firmly established as state of the art for sequence modeling and transduction (p.&nbsp;1).</li>
+      <li>They factor computation along symbol positions: hidden state <b>h<sub>t</sub> depends on h<sub>t&minus;1</sub></b> &mdash; inherently sequential (p.&nbsp;2).</li>
+      <li>This <b>precludes parallelization</b> within training examples; memory limits batching at long sequence lengths (p.&nbsp;2).</li>
+      <li>Attention captures dependencies regardless of distance &mdash; but is almost always used <b>together with a recurrent network</b> (p.&nbsp;2).</li>
+      <li>CNN-based models (ByteNet, ConvS2S) compute in parallel, yet the <b>path length between positions still grows with distance</b> (p.&nbsp;2).</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="box">
+      <p class="big">O(n) sequential steps</p>
+      <p class="small">A recurrent layer needs one step per position &mdash; training cannot be parallelized within an example (Table 1, p.&nbsp;6).</p>
+    </div>
+    <div class="goal">
+      <p class="t">THE GOAL</p>
+      <p>Rely <b>entirely on attention</b> to draw global dependencies &mdash; constant path length and far more parallelization (p.&nbsp;2).</p>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <p>Attention Is All You Need &mdash; Vaswani et al., NeurIPS 2017</p>
+  <p>2</p>
+</div>
+</body>
+</html>

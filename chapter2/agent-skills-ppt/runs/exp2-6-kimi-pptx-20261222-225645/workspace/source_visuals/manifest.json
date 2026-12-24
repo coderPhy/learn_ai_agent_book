@@ -1,0 +1,32 @@
+[
+  {
+    "file": "source_visuals/figure1-transformer-architecture.png",
+    "page": 3,
+    "label": "Figure 1",
+    "caption": "The Transformer - model architecture."
+  },
+  {
+    "file": "source_visuals/figure2-attention-mechanisms.png",
+    "page": 4,
+    "label": "Figure 2",
+    "caption": "(left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel."
+  },
+  {
+    "file": "source_visuals/table1-layer-complexity.png",
+    "page": 6,
+    "label": "Table 1",
+    "caption": "Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention."
+  },
+  {
+    "file": "source_visuals/table2-bleu-results.png",
+    "page": 8,
+    "label": "Table 2",
+    "caption": "The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost."
+  },
+  {
+    "file": "source_visuals/table4-parsing-results.png",
+    "page": 10,
+    "label": "Table 4",
+    "caption": "The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)."
+  }
+]

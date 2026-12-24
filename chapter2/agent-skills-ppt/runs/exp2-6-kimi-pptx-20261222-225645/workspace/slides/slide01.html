@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #141C33; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background-image: url('../assets/cover-bg.png');
+  background-size: cover;
+  font-family: Arial, Helvetica, sans-serif; color: #F4F6FC;
+  display: flex; flex-direction: column;
+}
+.wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0 52pt; }
+.kicker { font-size: 10pt; font-weight: bold; letter-spacing: 3pt; color: #E8A33D; margin: 0 0 10pt 0; }
+h1 { font-family: Georgia, serif; font-size: 40pt; margin: 0 0 8pt 0; color: #FFFFFF; }
+.sub { font-size: 14pt; color: #C9D2E8; margin: 0 0 14pt 0; }
+.authors { font-size: 9.5pt; color: #9AA6C4; margin: 0; }
+.orgs { font-size: 9.5pt; color: #7C89AF; margin: 2pt 0 0 0; }
+.stats { display: flex; gap: 14pt; margin: 0 52pt 34pt 52pt; }
+.card {
+  flex: 1; background: #263457; border-top: 3pt solid #E8A33D;
+  border-radius: 6pt; padding: 10pt 12pt;
+}
+.card .num { font-size: 19pt; font-weight: bold; color: #E8A33D; margin: 0; }
+.card .lbl { font-size: 8.5pt; color: #C9D2E8; margin: 3pt 0 0 0; }
+.foot { margin: 0 52pt 16pt 52pt; display: flex; justify-content: space-between; }
+.foot p { font-size: 8.5pt; color: #7C89AF; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">NEURIPS 2017 &middot; LONG BEACH, CA</p>
+  <h1>Attention Is All You Need</h1>
+  <p class="sub">The Transformer: a sequence transduction architecture based entirely on attention</p>
+  <p class="authors">Ashish Vaswani &middot; Noam Shazeer &middot; Niki Parmar &middot; Jakob Uszkoreit &middot; Llion Jones &middot; Aidan N. Gomez &middot; &#321;ukasz Kaiser &middot; Illia Polosukhin</p>
+  <p class="orgs">Google Brain &middot; Google Research &middot; University of Toronto</p>
+</div>
+<div class="stats">
+  <div class="card"><p class="num">28.4 BLEU</p><p class="lbl">WMT 2014 English&rarr;German &mdash; new state of the art</p></div>
+  <div class="card"><p class="num">41.8 BLEU</p><p class="lbl">WMT 2014 English&rarr;French &mdash; single-model record</p></div>
+  <div class="card"><p class="num">3.5 days</p><p class="lbl">training on 8&times; P100 GPUs &mdash; a fraction of prior cost</p></div>
+</div>
+<div class="foot">
+  <p>arXiv:1706.03762</p>
+  <p>1</p>
+</div>
+</body>
+</html>

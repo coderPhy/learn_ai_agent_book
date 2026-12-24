@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F7F8FC; font-family: Arial, Helvetica, sans-serif; color: #232A3B;
+  display: flex; flex-direction: column;
+}
+.hdr { margin: 24pt 40pt 0 40pt; }
+.kicker { font-size: 9pt; font-weight: bold; letter-spacing: 2.5pt; color: #E8A33D; margin: 0; }
+h1 { font-size: 22pt; color: #1B2440; margin: 3pt 0 0 0; }
+.rule { width: 56pt; height: 3pt; background: #E8A33D; margin-top: 6pt; }
+.content { flex: 1; display: flex; gap: 22pt; margin: 12pt 40pt 6pt 40pt; }
+.left { width: 235pt; display: flex; flex-direction: column; justify-content: center; }
+ul { margin: 0; padding-left: 14pt; }
+li { font-size: 10.4pt; line-height: 1.42; margin-bottom: 9pt; color: #232A3B; }
+li b { color: #1B2440; }
+.fig { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.fig img { width: 390pt; }
+.cap { font-size: 8pt; color: #5A6478; line-height: 1.35; margin: 8pt 0 0 0; }
+.foot { margin: 0 40pt 12pt 40pt; display: flex; justify-content: space-between; }
+.foot p { font-size: 8pt; color: #5A6478; margin: 0; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <p class="kicker">04 &middot; WHY SELF-ATTENTION</p>
+  <h1>Constant Path Length Wins</h1>
+  <div class="rule"></div>
+</div>
+<div class="content">
+  <div class="left">
+    <ul>
+      <li>Three desiderata: <b>per-layer complexity</b>, parallelizable computation, and <b>path length</b> between long-range dependencies (&sect;4, p.&nbsp;6).</li>
+      <li>Self-attention connects all positions with <b>O(1) sequential operations</b> (&sect;4, p.&nbsp;6).</li>
+      <li>Recurrence needs O(n) steps; dilated convolutions need O(log<sub>k</sub>&nbsp;n) path length (&sect;4, p.&nbsp;7).</li>
+      <li>Side benefit: attention distributions make the model <b>more interpretable</b> (&sect;4, p.&nbsp;7).</li>
+    </ul>
+  </div>
+  <div class="fig">
+    <img src="../source_visuals/table1-layer-complexity.png"/>
+    <p class="cap"><b>Table 1:</b> Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types.<br/>Source: Vaswani et al. (2017), Table&nbsp;1, p.&nbsp;6.</p>
+  </div>
+</div>
+<div class="foot">
+  <p>Attention Is All You Need &mdash; Vaswani et al., NeurIPS 2017</p>
+  <p>6</p>
+</div>
+</body>
+</html>

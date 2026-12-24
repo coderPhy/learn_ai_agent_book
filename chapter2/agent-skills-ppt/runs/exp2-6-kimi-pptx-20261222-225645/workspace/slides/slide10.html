@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html { background: #ffffff; }
+body {
+  width: 720pt; height: 405pt; margin: 0; padding: 0;
+  background: #F7F8FC; font-family: Arial, Helvetica, sans-serif; color: #232A3B;
+  display: flex; flex-direction: column;
+}
+.hdr { margin: 24pt 40pt 0 40pt; }
+.kicker { font-size: 9pt; font-weight: bold; letter-spacing: 2.5pt; color: #E8A33D; margin: 0; }
+h1 { font-size: 22pt; color: #1B2440; margin: 3pt 0 0 0; }
+.rule { width: 56pt; height: 3pt; background: #E8A33D; margin-top: 6pt; }
+.content { flex: 1; display: flex; gap: 22pt; margin: 10pt 40pt 6pt 40pt; }
+.chartcol { width: 395pt; display: flex; flex-direction: column; }
+.ph { flex: 1; background: #E9EDF6; border: 1pt dashed #B9C2D6; border-radius: 8pt; }
+.cap { font-size: 8pt; color: #5A6478; line-height: 1.35; margin: 6pt 0 0 0; }
+.right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+ul { margin: 0; padding-left: 14pt; }
+li { font-size: 10.4pt; line-height: 1.42; margin-bottom: 9pt; color: #232A3B; }
+li b { color: #1B2440; }
+.foot { margin: 0 40pt 12pt 40pt; display: flex; justify-content: space-between; }
+.foot p { font-size: 8pt; color: #5A6478; margin: 0; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <p class="kicker">07 &middot; MODEL VARIATIONS</p>
+  <h1>What Matters in the Architecture</h1>
+  <div class="rule"></div>
+</div>
+<div class="content">
+  <div class="chartcol">
+    <div id="heads-chart" class="placeholder ph"></div>
+    <p class="cap">Dev BLEU (newstest2013) vs number of attention heads h, at constant compute. Data: Vaswani et al. (2017), Table&nbsp;3 rows&nbsp;(A), p.&nbsp;9.</p>
+  </div>
+  <div class="right">
+    <ul>
+      <li><b>Attention heads:</b> a single head is 0.9 BLEU worse than the best setting &mdash; but too many heads also hurts; h&nbsp;=&nbsp;8 is the sweet spot (Table&nbsp;3A, p.&nbsp;9).</li>
+      <li><b>Key size d<sub>k</sub>:</b> reducing it hurts quality &mdash; computing compatibility is not easy (Table&nbsp;3B, p.&nbsp;9).</li>
+      <li><b>Scale:</b> bigger models are better, and dropout is essential against overfitting (Table&nbsp;3C&ndash;D, p.&nbsp;9).</li>
+      <li><b>Positional encoding:</b> learned positional embeddings perform nearly identically to sinusoids (Table&nbsp;3E, p.&nbsp;9).</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">
+  <p>Attention Is All You Need &mdash; Vaswani et al., NeurIPS 2017</p>
+  <p>10</p>
+</div>
+</body>
+</html>

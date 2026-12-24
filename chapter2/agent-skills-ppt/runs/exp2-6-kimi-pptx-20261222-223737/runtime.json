@@ -1,0 +1,9 @@
+{
+  "runtime": "kimi",
+  "binary": "/Users/SuperPenguin/.kimi-code/bin/kimi",
+  "model_alias": "kimi-code/k3",
+  "skills_dir": "/Users/SuperPenguin/learn/\u5b66\u4e60\u8d44\u6599/ai-agent-book/chapter2/agent-skills-ppt/runs/exp2-6-kimi-pptx-20261222-223737/workspace/kimi-skills",
+  "auth_environment_variables_present": [
+    "MOONSHOT_API_KEY"
+  ]
+}
