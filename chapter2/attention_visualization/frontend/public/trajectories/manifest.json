@@ -12,5 +12,19 @@
     "timestamp": "2025-09-14 21:14:44",
     "category": "ReAct",
     "query": "Calculate the exact compound interest on $5,000 invested at 6% annual interest rate for 30 years, compounded monthly."
+  },
+  {
+    "filename": "trajectory_20261223_161308.json",
+    "id": "20261223_161308",
+    "timestamp": "2026-12-23 16:13:09",
+    "category": "ReAct",
+    "query": "What's the weather like in Vancouver right now?"
+  },
+  {
+    "filename": "trajectory_20261223_161506.json",
+    "id": "20261223_161506",
+    "timestamp": "2026-12-23 16:15:09",
+    "category": "ReAct",
+    "query": "Calculate the exact compound interest on $5,000 invested at 6% annual interest rate for 30 years, compounded monthly."
   }
 ]
