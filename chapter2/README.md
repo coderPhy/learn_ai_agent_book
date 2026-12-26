@@ -20,6 +20,7 @@
 | 2-4 | [prompt-engineering](prompt-engineering/) | ✅ | 扩展 Tau-Bench，量化语气风格、指令组织、工具描述等因素对任务完成率的影响 |
 | 2-5 | [prompt-injection](prompt-injection/) | ✅ | 3 种攻击场景 × 4 种防御配置的对照实验，记录各配置的行为与外部影响；本次 60 次运行均未达成注入目标 |
 | 2-6 | [agent-skills-ppt](agent-skills-ppt/) | ✅ | 固定 Anthropic 官方 PPTX Skill + 真实论文 PDF，运行时可为 Claude Code 或等价的 Kimi Code CLI（已实测通过：13 页演示文稿、4 张论文原图、完整渐进式披露轨迹），旧 python-pptx 同构 demo 不作为正文验收 |
+| 补充 | [skill-progressive-disclosure](skill-progressive-disclosure/) | 🧪 | 中文最小三层 Skill 演示：元数据、核心 `SKILL.md`、参考文件与 `scripts/` 脚本，并记录逐轮模型交互和消息 |
 | 2-7 | 正文实验 | 🚧 | 从个人范文创建“去 AI 味”写作 Skill；练习 Skill 的触发条件、规则、示例、作用域与迭代维护，不依赖独立代码项目 |
 | 2-8 | [状态栏注意力对照](attention_visualization/README.md#status-bar-comparison) | ✅ | 在同一份催退款通话记录后加上或省略 3/3 提醒，对照两组回答和注意力图 |
 | 2-9 | [system-hint](system-hint/) | ✅ | 研究系统提示对 Agent 行为的影响，探索如何通过优化系统提示提升性能 |
