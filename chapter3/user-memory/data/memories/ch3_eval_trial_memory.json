@@ -1,0 +1,153 @@
+{
+  "user_id": "ch3_eval_trial",
+  "type": "advanced_json_cards",
+  "updated_at": "2026-12-27T17:54:56.685511",
+  "categories": {
+    "personal": {
+      "identity_primary": {
+        "backstory": "User provided personal identification details while opening a new checking account at First National Bank",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "full_legal_name": "Michael James Robertson",
+        "date_of_birth": "1985-03-15",
+        "ssn": "547-82-9163",
+        "drivers_license": "Oregon D758392",
+        "birth_city": "Denver, Colorado",
+        "mothers_maiden_name": "Harrison",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.672519",
+          "updated_at": "2026-12-27T17:54:56.672536",
+          "source": "session-5c614d4c"
+        }
+      },
+      "contact_info_primary": {
+        "backstory": "User provided contact details during account opening at First National Bank",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "address": "1847 Maple Street, Apartment 3B, Portland, Oregon 97205",
+        "address_duration": "approximately 2.5 years as of account opening",
+        "phone_cell": "503-555-8924",
+        "email": "mrobertson85@email.com",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.674420",
+          "updated_at": "2026-12-27T17:54:56.674425",
+          "source": "session-5c614d4c"
+        }
+      }
+    },
+    "employment": {
+      "employment_techcorp": {
+        "backstory": "User shared employment and income details during the account application process",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "employment_status": "full-time",
+        "job_title": "software engineer",
+        "employer": "TechCorp Industries",
+        "tenure": "nearly 4 years (anniversary in December)",
+        "annual_income": "$125,000 before taxes",
+        "direct_deposit": "paycheck direct deposit to be set up to First National Bank checking",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.675846",
+          "updated_at": "2026-12-27T17:54:56.675851",
+          "source": "session-5c614d4c"
+        }
+      }
+    },
+    "financial": {
+      "checking_fnb_premium": {
+        "backstory": "User opened a Premium Checking account at First National Bank with Sarah, choosing it for the $2,500 minimum balance requirement",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "bank_name": "First National Bank",
+        "account_type": "Premium Checking",
+        "account_number": "4429853327",
+        "routing_number": "123006800",
+        "minimum_balance": "$2,500",
+        "apy": "0.5%",
+        "benefits": "no monthly fees with minimum balance, free checks, free domestic wire transfers, unlimited free FNB ATM withdrawals, up to $15/month reimbursement for other bank ATM fees",
+        "initial_deposit": "$5,000 via electronic transfer from Wells Fargo",
+        "debit_card": "ordered, PIN 4827, arriving in 7-10 business days, 3% foreign transaction fee",
+        "checks": "standard design ordered",
+        "bank_phone": "1-800-555-BANK",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.678866",
+          "updated_at": "2026-12-27T17:54:56.678869",
+          "source": "session-5c614d4c"
+        }
+      },
+      "savings_fnb_basic": {
+        "backstory": "User opened a Basic Savings account to link to checking for overdraft protection",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "bank_name": "First National Bank",
+        "account_type": "Basic Savings",
+        "account_number": "4429853328",
+        "minimum_balance": "$100",
+        "initial_deposit": "$500 via electronic transfer from Wells Fargo",
+        "linked_purpose": "overdraft protection for Premium Checking",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.679866",
+          "updated_at": "2026-12-27T17:54:56.679869",
+          "source": "session-5c614d4c"
+        }
+      },
+      "online_banking_fnb": {
+        "backstory": "User set up online and mobile banking during account opening",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "bank_name": "First National Bank",
+        "username": "MRobertson503",
+        "mobile_banking": "enrolled",
+        "password_note": "password to be created at first login",
+        "security_questions": {
+          "first_pet": "Buddy (golden retriever)",
+          "birth_city": "Denver, Colorado",
+          "mothers_maiden_name": "Harrison"
+        },
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.683539",
+          "updated_at": "2026-12-27T17:54:56.683541",
+          "source": "session-5c614d4c"
+        }
+      },
+      "external_wells_fargo": {
+        "backstory": "User's prior bank account at Wells Fargo, used to fund the initial deposits for the new First National Bank accounts",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "bank_name": "Wells Fargo",
+        "account_number": "8847293001",
+        "routing_number": "121000248",
+        "purpose": "source account for initial deposit transfer ($5,000 to checking, $500 to savings), transfer completing in 2-3 business days",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.684662",
+          "updated_at": "2026-12-27T17:54:56.684663",
+          "source": "session-5c614d4c"
+        }
+      }
+    },
+    "preferences": {
+      "banking_preferences": {
+        "backstory": "User expressed various account preferences during the account setup conversation",
+        "date_created": "2025-01-15 10:30:00",
+        "person": "Michael James Robertson (primary)",
+        "relationship": "primary account holder",
+        "statements": "electronic statements (environmentally conscious, said 'save some trees')",
+        "automatic_transfer": "$200 monthly from checking to savings on the 15th of each month",
+        "international_travel": "travels internationally for work sometimes; declined travel notifications for now but was informed of the option",
+        "credit_card": "considered FNB credit cards (CashBack $95 fee waived first year, Travel Rewards, Basic) but decided to think about it and possibly apply later",
+        "_metadata": {
+          "created_at": "2026-12-27T17:54:56.685324",
+          "updated_at": "2026-12-27T17:54:56.685325",
+          "source": "session-5c614d4c"
+        }
+      }
+    }
+  }
+}

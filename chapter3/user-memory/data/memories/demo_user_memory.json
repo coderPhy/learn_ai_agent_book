@@ -1,0 +1,43 @@
+{
+  "user_id": "demo_user",
+  "type": "notes",
+  "updated_at": "2026-12-26T22:32:12.336394",
+  "notes": [
+    {
+      "note_id": "2dbd9b7e-81fc-4b0e-839f-1561158a4e84",
+      "content": "User's name is Alice. She works as a product manager at TechCorp. In her role, she may need help with product management tasks such as drafting PRDs, user stories, roadmap prioritization, competitive analysis, stakeholder updates, and presentation content.",
+      "session_id": "session-cc060d66",
+      "created_at": "2026-12-26T22:32:12.332046",
+      "updated_at": "2026-12-26T22:32:12.332063",
+      "tags": [
+        "identity",
+        "work",
+        "role"
+      ]
+    },
+    {
+      "note_id": "f1b7460e-4ef1-4ee3-acf9-7155b5d04d41",
+      "content": "Alice's technical preferences: She prefers Python for scripting (useful for data analysis, automating repetitive tasks, and prototyping ideas). She uses VS Code as her IDE and likes dark themes for UI setups. When providing code examples or scripts, default to Python, and tailor IDE-related tips to VS Code.",
+      "session_id": "session-cc060d66",
+      "created_at": "2026-12-26T22:32:12.335029",
+      "updated_at": "2026-12-26T22:32:12.335033",
+      "tags": [
+        "preferences",
+        "technical",
+        "tools"
+      ]
+    },
+    {
+      "note_id": "bf1065d4-3c8a-43da-bc7c-b30157542b67",
+      "content": "Alice is currently working on a new mobile app project for TechCorp. Details about the app's target audience, stage of development, and platform approach are not yet known. She may need support with discovery/planning, prioritization frameworks, metrics/analytics, or stakeholder communication as the project progresses.",
+      "session_id": "session-cc060d66",
+      "created_at": "2026-12-26T22:32:12.336155",
+      "updated_at": "2026-12-26T22:32:12.336159",
+      "tags": [
+        "work",
+        "project",
+        "current"
+      ]
+    }
+  ]
+}

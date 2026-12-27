@@ -380,6 +380,7 @@ Focus on extracting factual information that would be useful for future conversa
             # own ConversationHistory instance, so this instance's in-memory
             # list is stale unless we re-read the file.
             self.conversation_history.load_history()
+            # conversations
 
             # Get recent conversation turns
             recent_turns = self.conversation_history.get_recent_turns(
@@ -473,6 +474,7 @@ Focus on extracting factual information that would be useful for future conversa
 
             return final_results
     
+    # 是否达到轮数需要处理？
     def should_process(self) -> bool:
         """
         Check if memory processing should be triggered based on conversation count
