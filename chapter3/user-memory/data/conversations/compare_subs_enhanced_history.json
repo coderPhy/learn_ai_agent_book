@@ -1,0 +1,13 @@
+{
+  "user_id": "compare_subs_enhanced",
+  "updated_at": "2026-12-27T22:24:56.776216",
+  "conversations": [
+    {
+      "session_id": "session-a38c4a62",
+      "user_message": "What was Max's current weight versus ideal weight, and what was the complete cost breakdown for tomorrow's visit?",
+      "assistant_message": "## Max's Weight\n\n- **Current weight:** 78 pounds\n- **Ideal weight:** 72–73 pounds (about 5 pounds overweight)\n\nTo help Max reach his ideal weight, the vet recommended reducing his Hill's Science Diet Adult Large Breed from 3.5 cups to **3 cups daily**, limiting treats to 10% of daily calories, and using baby carrots or green beans as low-calorie treat alternatives.\n\n## Tomorrow's Visit Cost Breakdown (Saturday, 9 AM)\n\n| Item | Cost |\n|---|---|\n| Exam fee | $65 |\n| Fasting blood work (CBC, chemistry panel, urinalysis) | $285 |\n| Hip and leg X-rays | $420 |\n| DHPP vaccine (due — expired October 30th) | $42 |\n| Heartworm test (annual, due) | $47 |\n| **Total** | **$859** |\n\n**Reminder:** Max needs to fast before the visit for the blood work.\n\n## Potential Future Costs (Not Part of Tomorrow)\n\nDepending on the results, you may also be looking at:\n\n- **Adequan injections:** $85 each; loading series (twice weekly for 4 weeks) = $680, then monthly\n- **Dasuquin Advanced:** ~$75/month (possible alternative if X-rays warrant)\n- **Omega-3 fish oil:** ~$30–40/month (recommended to start)\n- **Swimming:** $25/session or $80/month unlimited at the heated dog pool (monthly plan is cost-effective for 2–3 sessions weekly)\n\nIs there anything you'd like to clarify about the visit or treatment plan?",
+      "timestamp": "2026-12-27T22:24:56.775933",
+      "turn_number": 1
+    }
+  ]
+}

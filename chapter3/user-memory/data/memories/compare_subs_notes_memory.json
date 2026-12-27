@@ -1,0 +1,122 @@
+{
+  "user_id": "compare_subs_notes",
+  "type": "notes",
+  "updated_at": "2026-12-27T22:19:20.690545",
+  "notes": [
+    {
+      "note_id": "23cd7220-d154-4942-bd1d-a1e742a612ed",
+      "content": "User's name is Robert Thompson. He has a dog named Max, a 7-year-old Golden Retriever weighing 78 lbs.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.685888",
+      "updated_at": "2026-12-27T22:19:20.685895",
+      "tags": [
+        "personal",
+        "pet"
+      ]
+    },
+    {
+      "note_id": "6363f2aa-1ff8-4edb-900c-624722ae1960",
+      "content": "Max (dog) has mild hip dysplasia, diagnosed about 18 months ago. He has been limping on his right rear leg for about 2 weeks (gradual onset, no known injury) and seems less energetic.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.686610",
+      "updated_at": "2026-12-27T22:19:20.686612",
+      "tags": [
+        "pet",
+        "health"
+      ]
+    },
+    {
+      "note_id": "5cc472fe-7e4c-4e91-b3b8-a3ed1d402079",
+      "content": "Max's current medications/supplements: Cosequin DS glucosamine (2 tablets daily, no longer effective for his limping) and Heartgard Plus heartworm preventative.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.686957",
+      "updated_at": "2026-12-27T22:19:20.686958",
+      "tags": [
+        "pet",
+        "health",
+        "medication"
+      ]
+    },
+    {
+      "note_id": "e48e16f3-c3ad-47c9-961e-81ad53ca44e6",
+      "content": "Max eats Hill's Science Diet Adult Large Breed, 3.5 cups per day split into two meals (morning and evening). He needs to lose ~5 lbs (ideal weight 72-73 lbs); plan is to reduce to 3 cups daily and limit treats to 10% of daily calories, using baby carrots or green beans as low-calorie treats.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.687230",
+      "updated_at": "2026-12-27T22:19:20.687232",
+      "tags": [
+        "pet",
+        "diet",
+        "health"
+      ]
+    },
+    {
+      "note_id": "b53f6a98-041c-4397-91cc-6f9764464dd4",
+      "content": "Max's vet (Dr. Sarah Mitchell, Companion Animal Hospital) recommended omega-3 fish oil at 7000-8000mg daily for joint inflammation (Nordic Naturals or Grizzly Salmon Oil), safe to start immediately with food.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.687691",
+      "updated_at": "2026-12-27T22:19:20.687692",
+      "tags": [
+        "pet",
+        "health",
+        "medication"
+      ]
+    },
+    {
+      "note_id": "1e42d616-b09e-4992-b8ce-d3aeccf1b3ed",
+      "content": "Max has a vet appointment Saturday at 9 AM at Companion Animal Hospital (open 8 AM-2 PM Saturdays) for fasting blood work (CBC, chemistry panel, urinalysis $285), hip/leg X-rays ($420), DHPP vaccine ($42, overdue since Oct 30), heartworm test ($47), plus $65 exam fee — total $859. Pickup ~11 AM. No food after 10 PM the night before; water okay.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.688050",
+      "updated_at": "2026-12-27T22:19:20.688051",
+      "tags": [
+        "pet",
+        "health",
+        "appointment"
+      ]
+    },
+    {
+      "note_id": "ee8397a1-bec3-4b70-99e5-3bef547d2886",
+      "content": "Max's vaccination status: rabies good until March 2025; DHPP overdue (expired October 30th). Annual heartworm test is due.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.688443",
+      "updated_at": "2026-12-27T22:19:20.688445",
+      "tags": [
+        "pet",
+        "health"
+      ]
+    },
+    {
+      "note_id": "4bde7d5a-494c-4af1-b2c7-bc18f499900f",
+      "content": "Possible treatments discussed for Max's limping: Rimadyl 75mg twice daily (pending blood work), Adequan injections ($85 each, loading dose twice weekly for 4 weeks then monthly), or Dasuquin Advanced oral supplement ($75/month) as a cheaper alternative. Robert wants to decide after seeing X-ray results.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.688874",
+      "updated_at": "2026-12-27T22:19:20.688875",
+      "tags": [
+        "pet",
+        "health",
+        "treatment"
+      ]
+    },
+    {
+      "note_id": "e518abf8-62a0-40c5-83ba-c5fe0ec59dc1",
+      "content": "Max loves swimming and water. Vet recommended 2-3 swim sessions weekly (15-20 min each) as low-impact exercise, plus shorter walks (20 min 3x daily instead of 45 min 2x daily). A nearby heated dog pool charges $25/session or $80/month unlimited; Robert is considering the monthly plan.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.689837",
+      "updated_at": "2026-12-27T22:19:20.689839",
+      "tags": [
+        "pet",
+        "exercise"
+      ]
+    },
+    {
+      "note_id": "bed4c87b-501b-4cad-a83e-886599f5ee49",
+      "content": "Robert Thompson is cost-conscious about veterinary care — he asked about prices for each service, said Adequan injections were expensive, and prefers to make treatment decisions based on diagnostic results. He appreciates thorough explanations.",
+      "session_id": "session-1ee71fe0",
+      "created_at": "2026-12-27T22:19:20.690455",
+      "updated_at": "2026-12-27T22:19:20.690456",
+      "tags": [
+        "personal",
+        "preferences"
+      ]
+    }
+  ]
+}

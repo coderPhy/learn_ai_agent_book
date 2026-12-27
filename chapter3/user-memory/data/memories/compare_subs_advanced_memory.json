@@ -1,0 +1,155 @@
+{
+  "user_id": "compare_subs_advanced",
+  "type": "advanced_json_cards",
+  "updated_at": "2026-12-27T22:36:20.509813",
+  "categories": {
+    "personal": {
+      "owner_profile_robert_thompson": {
+        "backstory": "User identified himself during a veterinary consultation call about his dog Max's limping",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Robert Thompson (primary)",
+        "relationship": "primary account holder",
+        "name": "Robert Thompson",
+        "role": "dog owner",
+        "pet_name": "Max",
+        "_metadata": {
+          "created_at": "2026-12-27T22:35:52.969208",
+          "updated_at": "2026-12-27T22:35:52.969219",
+          "source": "session-9f1bcb3f"
+        }
+      }
+    },
+    "pet": {
+      "pet_max_profile": {
+        "backstory": "Vet pulled up Max's file during consultation about his limping",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "species": "dog",
+        "breed": "Golden Retriever",
+        "age_years": 7,
+        "current_weight_lbs": 78,
+        "ideal_weight_lbs": "72-73",
+        "weight_status": "about 5 pounds overweight",
+        "last_vet_visit": "October 15th",
+        "_metadata": {
+          "created_at": "2026-12-27T22:35:52.971031",
+          "updated_at": "2026-12-27T22:35:52.971034",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "max_diet_feeding": {
+        "backstory": "Discussed during vet consultation regarding Max's weight management and feeding routine",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "food": "Hill's Science Diet Adult Large Breed",
+        "current_amount": "3.5 cups per day split into two meals (morning and evening)",
+        "recommended_amount": "3 cups per day for weight loss",
+        "treat_guidance": "Limit treats to 10% of daily calories; baby carrots or green beans as low-calorie alternatives",
+        "notes": "Max loves treats and will eat anything; weight loss will help his joints",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.501549",
+          "updated_at": "2026-12-27T22:36:20.501553",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "max_exercise_routine": {
+        "backstory": "Exercise modification recommended during vet visit due to Max's limping and joint issues",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "previous_routine": "45-minute walks twice daily",
+        "recommended_routine": "20-minute walks three times daily (shorter, more frequent walks to reduce joint stress)",
+        "swimming": "Recommended - excellent low-impact exercise; 2-3 sessions weekly, 15-20 minutes each",
+        "local_pool": "Heated dog pool nearby - $25 per session or $80/month unlimited (unlimited is cost-effective if going twice weekly)",
+        "notes": "Max loves water",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.503814",
+          "updated_at": "2026-12-27T22:36:20.503818",
+          "source": "session-9f1bcb3f"
+        }
+      }
+    },
+    "medical": {
+      "max_hip_dysplasia_limping": {
+        "backstory": "Max presented with right rear leg limping and reduced energy; has prior hip dysplasia diagnosis",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "conditions": "Mild hip dysplasia (diagnosed ~18 months ago), right rear leg limping for 2 weeks, gradual onset, decreased energy",
+        "appetite": "normal, no vomiting or diarrhea",
+        "xray_history": "Last X-ray ~18 months ago at initial diagnosis; new X-rays recommended",
+        "recommendations": "Rimadyl 75mg twice daily (pending blood work), new hip and leg X-rays, possible Adequan injections or Dasuquin Advanced depending on X-ray results",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.497400",
+          "updated_at": "2026-12-27T22:36:20.497411",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "max_medications_supplements": {
+        "backstory": "Discussed during consultation about Max's joint issues and overall health plan",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "current_supplements": "Cosequin DS, 2 tablets daily with food (was helping but no longer effective alone)",
+        "heartworm_preventative": "Heartgard Plus",
+        "pending_prescription": "Rimadyl (carprofen) 75mg twice daily, pending blood work",
+        "recommended_supplements": "Omega-3 fish oil 7000-8000mg daily with food (Nordic Naturals or Grizzly Salmon Oil recommended, ~$30-40/month); possible Dasuquin Advanced (~$75/month) as Cosequin alternative",
+        "possible_future_treatment": "Adequan injections - $85 each, loading dose twice weekly for 4 weeks then monthly",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.499663",
+          "updated_at": "2026-12-27T22:36:20.499667",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "max_vaccinations": {
+        "backstory": "Vaccination status reviewed during vet consultation",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "rabies": "Current until March 2025",
+        "dhpp": "EXPIRED October 30th - scheduled for Saturday appointment ($42)",
+        "heartworm_test": "Due - scheduled for Saturday appointment ($47)",
+        "notes": "Owner missed the DHPP due date",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.506429",
+          "updated_at": "2026-12-27T22:36:20.506432",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "max_upcoming_appointment": {
+        "backstory": "Scheduled during consultation about Max's limping",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Max (dog)",
+        "relationship": "pet of Robert Thompson",
+        "appointment": "Saturday 9:00 AM at Companion Animal Hospital",
+        "pickup_time": "Around 11:00 AM (approximately 2 hours total)",
+        "preparation": "No food after 10 PM Friday (fasting blood work); water is fine; bring Max's leash and current medications",
+        "planned_procedures": "Fasting blood work (CBC, chemistry panel, urinalysis), hip and leg X-rays (if blood work is good), DHPP vaccine, heartworm test",
+        "estimated_cost": "$859 total",
+        "warning_signs": "Sudden inability to walk, crying in pain, leg swelling, or loss of appetite with medication require immediate attention",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.508380",
+          "updated_at": "2026-12-27T22:36:20.508383",
+          "source": "session-9f1bcb3f"
+        }
+      },
+      "vet_companion_animal_hospital": {
+        "backstory": "Veterinary provider identified during consultation call",
+        "date_created": "2024-11-01 10:00:00",
+        "person": "Robert Thompson (primary)",
+        "relationship": "service provider",
+        "clinic_name": "Companion Animal Hospital",
+        "veterinarian": "Dr. Sarah Mitchell",
+        "saturday_hours": "8 AM - 2 PM",
+        "fee_schedule": "Exam fee $65; blood panel $285; hip and leg X-rays $420; DHPP vaccine $42; heartworm test $47; Adequan injection $85 per dose",
+        "_metadata": {
+          "created_at": "2026-12-27T22:36:20.509628",
+          "updated_at": "2026-12-27T22:36:20.509632",
+          "source": "session-9f1bcb3f"
+        }
+      }
+    }
+  }
+}

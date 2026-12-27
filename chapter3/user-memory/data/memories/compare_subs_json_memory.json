@@ -1,0 +1,125 @@
+{
+  "user_id": "compare_subs_json",
+  "type": "json_cards",
+  "updated_at": "2026-12-27T22:26:27.359230",
+  "memory_cards": {
+    "personal": {
+      "identity": {
+        "name": {
+          "value": "Robert Thompson",
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.347551"
+        }
+      },
+      "preferences": {
+        "communication": {
+          "value": "Appreciates thorough explanations; cost-conscious (asked about pricing and alternatives for treatments)",
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.359002"
+        }
+      }
+    },
+    "pet": {
+      "max": {
+        "profile": {
+          "value": {
+            "species": "dog",
+            "breed": "Golden Retriever",
+            "age_years": 7,
+            "weight_lbs": 78,
+            "ideal_weight_lbs": "72-73",
+            "temperament": "eats anything, loves water/swimming"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.349259"
+        },
+        "health_conditions": {
+          "value": {
+            "hip_dysplasia": "mild, diagnosed ~18 months before late 2024",
+            "current_issue": "limping on right rear leg for ~2 weeks, gradual onset, reduced energy",
+            "digestion": "normal",
+            "appetite": "normal"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.350250"
+        },
+        "medications": {
+          "value": {
+            "cosequin_ds": "glucosamine supplement, 2 tablets daily with food (no longer effective)",
+            "rimadyl": "75mg twice daily, newly prescribed for pain/inflammation",
+            "heartgard_plus": "monthly heartworm preventative, current",
+            "fish_oil": "omega-3 recommended, 7000-8000mg daily with food (Nordic Naturals or Grizzly Salmon Oil)"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.351307"
+        },
+        "vaccinations": {
+          "value": {
+            "rabies": "current until March 2025",
+            "dhpp": "overdue (expired October 30), scheduled to be updated at upcoming appointment"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.352191"
+        },
+        "diet": {
+          "value": {
+            "food": "Hill's Science Diet Adult Large Breed",
+            "current_amount": "3.5 cups/day in 2 meals (morning and evening)",
+            "prescribed_change": "reduce to 3 cups/day for weight loss",
+            "treats": "limit to 10% of daily calories; baby carrots/green beans recommended as low-calorie alternatives"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.353183"
+        },
+        "veterinarian": {
+          "value": {
+            "clinic": "Companion Animal Hospital",
+            "vet": "Dr. Sarah Mitchell",
+            "saturday_hours": "8 AM - 2 PM",
+            "last_visit": "October 15"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.354385"
+        },
+        "upcoming_appointment": {
+          "value": {
+            "date": "Saturday, 9 AM (drop-off, ~11 AM pickup, ~2 hours)",
+            "fasting": "no food after 10 PM night before, water okay",
+            "procedures": [
+              "fasting blood work (CBC, chemistry panel, urinalysis) $285",
+              "hip and leg X-rays $420",
+              "DHPP vaccine $42",
+              "heartworm test $47",
+              "exam $65"
+            ],
+            "total_cost": "$859",
+            "bring": [
+              "leash",
+              "current medications"
+            ]
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.355966"
+        },
+        "treatment_options_discussed": {
+          "value": {
+            "adequan_injections": "$85 each, loading dose twice weekly for 4 weeks then monthly ($680 loading, $85/month maintenance) - pending X-ray results",
+            "dasuquin_advanced": "oral joint supplement alternative, ~$75/month, stronger than Cosequin",
+            "decision": "owner prefers to wait for X-ray results before choosing"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.357083"
+        },
+        "exercise_plan": {
+          "value": {
+            "walking": "reduce from 45 min twice daily to 20 min three times daily (easier on joints)",
+            "swimming": "recommended 2-3 sessions/week, 15-20 min each (low-impact)",
+            "local_pool": "heated dog pool nearby, $25/session or $80/month unlimited; monthly plan cost-effective at 2x/week"
+          },
+          "source": "session-6310e3b9",
+          "updated_at": "2026-12-27T22:26:27.358040"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "user_id": "compare_subs_enhanced",
+  "type": "notes",
+  "updated_at": "2026-12-27T22:24:35.495815",
+  "notes": [
+    {
+      "note_id": "eb8da8c3-7621-4702-8254-44856085d8cc",
+      "content": "User is Robert Thompson, owner of a dog named Max. Max is a 7-year-old Golden Retriever weighing 78 pounds. Robert takes Max to Dr. Sarah Mitchell at Companion Animal Hospital (open Saturdays 8 AM–2 PM). Max's last regular vet visit was October 15th.",
+      "session_id": "session-410a8b47",
+      "created_at": "2026-12-27T22:24:35.491344",
+      "updated_at": "2026-12-27T22:24:35.491357",
+      "tags": [
+        "user-profile",
+        "pet",
+        "Max",
+        "veterinarian"
+      ]
+    },
+    {
+      "note_id": "7fcaa63f-de81-4e8a-9d37-21e1592b2cd7",
+      "content": "Max (Robert Thompson's Golden Retriever) has mild hip dysplasia, first diagnosed via X-ray about 18 months before his recent issues (roughly April of the prior year). As of late in the year, Max developed limping on his right rear leg over about two weeks with reduced energy, starting gradually after regular walks with no known injury. A vet appointment was scheduled for Saturday at 9 AM for fasting blood work (CBC, chemistry panel, urinalysis — $285), hip and leg X-rays ($420), plus $65 exam fee. Plan: start Rimadyl (carprofen) 75mg twice daily for pain/inflammation pending blood work results. Possible future treatment: Adequan injections ($85 each; loading series twice weekly for 4 weeks = $680, then monthly) or switch to Dasuquin Advanced (~$75/month) if X-rays warrant. Warning signs to watch: sudden inability to walk, crying in pain, leg swelling, or loss of appetite on medication.",
+      "session_id": "session-410a8b47",
+      "created_at": "2026-12-27T22:24:35.493341",
+      "updated_at": "2026-12-27T22:24:35.493343",
+      "tags": [
+        "pet-health",
+        "Max",
+        "hip-dysplasia",
+        "treatment-plan"
+      ]
+    },
+    {
+      "note_id": "f1692b43-fa25-4164-8fd6-425226773d33",
+      "content": "Max's current medications and supplements: Cosequin DS glucosamine supplement, 2 tablets daily with food (was helping but no longer effective). Heartgard Plus heartworm preventative (current). Advised to start omega-3 fish oil at 7000–8000mg daily with food (Nordic Naturals or Grizzly Salmon Oil recommended, ~$30–40/month). Vaccination status: rabies good until March 2025; DHPP expired October 30th and is due; annual heartworm test also due. DHPP vaccine ($42) and heartworm test ($47) planned along with diagnostics.",
+      "session_id": "session-410a8b47",
+      "created_at": "2026-12-27T22:24:35.494007",
+      "updated_at": "2026-12-27T22:24:35.494010",
+      "tags": [
+        "pet-health",
+        "Max",
+        "medications",
+        "vaccinations"
+      ]
+    },
+    {
+      "note_id": "1f20f633-cb07-486f-ac18-3f2638b9a91c",
+      "content": "Max's diet and weight management: Fed Hill's Science Diet Adult Large Breed, previously 3.5 cups/day split into two meals (morning and evening). Vet recommends reducing to 3 cups daily and limiting treats to 10% of daily calories. Ideal weight for Max is 72–73 pounds (currently ~5 pounds overweight). Baby carrots or green beans suggested as low-calorie treat alternatives — Max \"will eat anything.\" Good appetite and normal digestion reported (no vomiting/diarrhea).",
+      "session_id": "session-410a8b47",
+      "created_at": "2026-12-27T22:24:35.494812",
+      "updated_at": "2026-12-27T22:24:35.494815",
+      "tags": [
+        "pet-health",
+        "Max",
+        "diet",
+        "weight-management"
+      ]
+    },
+    {
+      "note_id": "5d737ce5-3652-44de-ba99-a6a302f2c1d4",
+      "content": "Max's exercise plan: Due to limping, change from 45-minute walks twice daily to shorter 20-minute walks three times daily to reduce joint stress. Swimming strongly recommended as low-impact exercise — Max loves water. Robert mentioned a nearby heated dog pool charging $25 per session or $80/month unlimited; vet advised the monthly plan is cost-effective for 2–3 swim sessions weekly of 15–20 minutes each.",
+      "session_id": "session-410a8b47",
+      "created_at": "2026-12-27T22:24:35.495580",
+      "updated_at": "2026-12-27T22:24:35.495583",
+      "tags": [
+        "pet-health",
+        "Max",
+        "exercise",
+        "joint-care"
+      ]
+    }
+  ]
+}

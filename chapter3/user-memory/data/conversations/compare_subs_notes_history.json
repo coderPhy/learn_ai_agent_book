@@ -1,0 +1,13 @@
+{
+  "user_id": "compare_subs_notes",
+  "updated_at": "2026-12-27T22:19:33.179160",
+  "conversations": [
+    {
+      "session_id": "session-b783d52f",
+      "user_message": "What was Max's current weight versus ideal weight, and what was the complete cost breakdown for tomorrow's visit?",
+      "assistant_message": "## Max's Weight\n\n- **Current weight:** 78 lbs\n- **Ideal weight:** 72–73 lbs (needs to lose ~5 lbs)\n\n## Tomorrow's Visit Cost Breakdown (Saturday, 9 AM at Companion Animal Hospital)\n\n| Service | Cost |\n|---|---|\n| Fasting blood work (CBC, chemistry panel, urinalysis) | $285 |\n| Hip/leg X-rays | $420 |\n| DHPP vaccine (overdue since Oct 30) | $42 |\n| Heartworm test | $47 |\n| Exam fee | $65 |\n| **Total** | **$859** |\n\n**Quick reminders for tomorrow:**\n- No food after 10 PM tonight (water is fine) since it's fasting blood work\n- Pickup is around 11 AM\n\nNote that this total doesn't include any treatment decisions yet — things like Adequan injections ($85 each) or Dasuquin Advanced ($75/month) would be additional, and you mentioned wanting to decide on those after seeing the X-ray results.",
+      "timestamp": "2026-12-27T22:19:33.178579",
+      "turn_number": 1
+    }
+  ]
+}

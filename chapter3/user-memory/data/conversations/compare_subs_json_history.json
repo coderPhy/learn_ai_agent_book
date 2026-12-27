@@ -1,0 +1,13 @@
+{
+  "user_id": "compare_subs_json",
+  "updated_at": "2026-12-27T22:26:45.754409",
+  "conversations": [
+    {
+      "session_id": "session-839fbeec",
+      "user_message": "What was Max's current weight versus ideal weight, and what was the complete cost breakdown for tomorrow's visit?",
+      "assistant_message": "# Max's Weight Status\n\n- **Current weight:** 78 lbs\n- **Ideal weight:** 72–73 lbs\n- **Difference:** About 5–6 lbs overweight\n\nThis is why Dr. Mitchell recommended reducing Max's food from 3.5 cups/day to 3 cups/day, along with the modified exercise plan (shorter, more frequent walks and swimming). The weight loss should also help reduce stress on his hips and that right rear leg he's been limping on.\n\n# Tomorrow's Visit Cost Breakdown\n\n| Item | Cost |\n|------|------|\n| Fasting blood work (CBC, chemistry panel, urinalysis) | $285 |\n| Hip and leg X-rays | $420 |\n| DHPP vaccine (overdue since Oct 30) | $42 |\n| Heartworm test | $47 |\n| Exam | $65 |\n| **Total** | **$859** |\n\n**Quick reminders for tomorrow:**\n- **Drop-off:** 9 AM Saturday, pickup around 11 AM (~2 hours)\n- **Fasting:** No food after 10 PM tonight; water is fine\n- **Bring:** Leash and Max's current medications (Rimadyl, Cosequin)\n\nOne thing to keep in mind: this total doesn't include potential follow-up treatments. Depending on what the X-rays show, you've got the Adequan injection option ($680 loading dose, then $85/month) or Dasuquin Advanced (~$75/month) on the table — but you wisely decided to wait for the imaging results before committing to either.",
+      "timestamp": "2026-12-27T22:26:45.753858",
+      "turn_number": 1
+    }
+  ]
+}

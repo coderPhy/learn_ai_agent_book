@@ -1,0 +1,13 @@
+{
+  "user_id": "compare_subs_advanced",
+  "updated_at": "2026-12-27T22:36:40.601501",
+  "conversations": [
+    {
+      "session_id": "session-a7f5612c",
+      "user_message": "What was Max's current weight versus ideal weight, and what was the complete cost breakdown for tomorrow's visit?",
+      "assistant_message": "# Max's Weight Status\n\n- **Current weight:** 78 lbs\n- **Ideal weight:** 72–73 lbs\n- **Status:** About 5 pounds overweight\n\nAs Dr. Mitchell noted, getting Max down to his ideal range will help reduce stress on his joints—especially important given his hip dysplasia and current limping. The plan is to reduce his food from 3.5 cups to 3 cups daily and keep treats under 10% of his daily calories (baby carrots or green beans work as low-calorie swaps).\n\n# Tomorrow's Visit — Cost Breakdown\n\n**Saturday, 9:00 AM at Companion Animal Hospital** (pickup around 11:00 AM)\n\n| Item | Cost |\n|------|------|\n| Exam fee | $65 |\n| Fasting blood panel (CBC, chemistry, urinalysis) | $285 |\n| Hip and leg X-rays *(if blood work is good)* | $420 |\n| DHPP vaccine | $42 |\n| Heartworm test | $47 |\n| **Estimated total** | **$859** |\n\n## Quick Reminders for Tomorrow\n\n- **No food after 10 PM tonight** (fasting is required for the blood work) — water is fine\n- Bring Max's **leash and current medications**\n- The X-rays are contingent on the blood work coming back clean; if all looks good, the Rimadyl prescription can proceed as well\n\nIf you'd like, I can also recap the warning signs to watch for once he starts the Rimadyl, or go over the ongoing monthly costs discussed (fish oil, possible Dasuquin switch, swimming sessions).",
+      "timestamp": "2026-12-27T22:36:40.600479",
+      "turn_number": 1
+    }
+  ]
+}
