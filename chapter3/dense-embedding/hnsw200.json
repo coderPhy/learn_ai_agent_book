@@ -1,0 +1,12 @@
+{
+  "top_k": 10,
+  "compare_ann": {
+    "hnsw": {
+      "recall@k": 0.9910000000000001,
+      "build_time_s": 0.5504469871520996,
+      "mean_query_ms": 0.2731657028198242,
+      "params": "M=16, ef_search=200, ef_construction=100",
+      "healthy": true
+    }
+  }
+}

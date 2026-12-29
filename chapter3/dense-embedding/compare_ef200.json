@@ -1,0 +1,19 @@
+{
+  "top_k": 10,
+  "compare_ann": {
+    "annoy": {
+      "recall@k": 0.152,
+      "build_time_s": 0.05150413513183594,
+      "mean_query_ms": 0.023412704467773438,
+      "params": "n_trees=10",
+      "healthy": true
+    },
+    "hnsw": {
+      "recall@k": 0.9910000000000001,
+      "build_time_s": 0.5152640342712402,
+      "mean_query_ms": 0.26732683181762695,
+      "params": "M=16, ef_search=200, ef_construction=100",
+      "healthy": true
+    }
+  }
+}

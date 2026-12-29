@@ -1,0 +1,32 @@
+{
+  "top_k": 5,
+  "embedding_model": "BAAI/bge-m3",
+  "query": "a cat playing",
+  "eval": {
+    "k": 5,
+    "per_query": {
+      "怎样把大型模型变小？": {
+        "recall": 1.0,
+        "precision": 0.25,
+        "rr": 1.0,
+        "hits": [
+          "doc_distillation"
+        ]
+      },
+      "网页打不开，提示资源不存在": {
+        "recall": 1.0,
+        "precision": 0.25,
+        "rr": 1.0,
+        "hits": [
+          "doc_http"
+        ]
+      }
+    },
+    "macro": {
+      "recall@k": 1.0,
+      "precision@k": 0.25,
+      "mrr": 1.0,
+      "miss_rate@k": 0.0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "doc_id": "doc_distillation",
+    "title": "模型蒸馏",
+    "text": "模型蒸馏把大型教师模型的知识迁移到较小的学生模型中，同时尽量保留模型效果。"
+  },
+  {
+    "doc_id": "doc_kitten",
+    "title": "玩耍的小猫",
+    "text": "一只小猫在客厅里追着毛线球玩耍。"
+  },
+  {
+    "doc_id": "doc_http",
+    "title": "HTTP 404 错误",
+    "text": "HTTP 404 错误表示请求的网页或资源没有找到。"
+  },
+  {
+    "doc_id": "doc_gardening",
+    "title": "种植番茄",
+    "text": "番茄植株生长需要阳光、水分和健康的土壤。"
+  }
+]
